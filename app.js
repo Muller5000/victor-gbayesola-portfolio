@@ -3021,36 +3021,23 @@ function initDitherCinematicHero() {
   };
   window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
-  // 2. Responsive Card Geometry Calculator
-  const getCollapsedCardMetrics = () => {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const mobile = vw < 768;
-    return {
-      width: Math.round(vw * (mobile ? 0.92 : 0.85)),
-      height: Math.round(vh * (mobile ? 0.86 : 0.85)),
-      borderRadius: mobile ? 28 : 40
-    };
-  };
-
-  // 3. GSAP Context: Intro + 3-Act ScrollTrigger Choreography
+  // 2. GSAP Context: Intro + Seamless GPU-Only 3-Act Choreography
   const ctx = gsap.context(() => {
-    const initialCard = getCollapsedCardMetrics();
-
-    // Initial hidden/start states
+    // Initial hidden/start states (full-bleed Obsidian layer — never a floating empty rectangle)
     gsap.set('.dh-eyebrow', { autoAlpha: 0, y: 18 });
     gsap.set('.dh-text-track', { autoAlpha: 0, y: 54, scale: 0.88, filter: 'blur(18px)', rotationX: -18 });
     gsap.set('.dh-text-days', { autoAlpha: 1, clipPath: 'inset(-30% 100% -30% -10%)' });
     gsap.set('.dh-scroll-cue', { autoAlpha: 0, y: 10 });
     gsap.set('.dh-main-card', {
-      y: window.innerHeight + 180,
-      width: initialCard.width,
-      height: initialCard.height,
-      borderRadius: `${initialCard.borderRadius}px`,
-      autoAlpha: 1
+      y: 0,
+      width: '100%',
+      height: '100%',
+      borderRadius: '0px',
+      autoAlpha: 0,
+      pointerEvents: 'none'
     });
     gsap.set(['.dh-card-left-text', '.dh-card-right-text', '.dh-mockup-scroll-wrapper', '.dh-floating-badge', '.dh-phone-widget'], { autoAlpha: 0 });
-    gsap.set('.dh-cta-wrapper', { autoAlpha: 0, scale: 0.84, filter: 'blur(26px)' });
+    gsap.set('.dh-cta-wrapper', { autoAlpha: 0, scale: 0.96, y: 24 });
 
     // Opening Intro Timeline
     const introTl = gsap.timeline({ delay: 0.25 });
@@ -3065,17 +3052,17 @@ function initDitherCinematicHero() {
     const metricObj = { val: 0 };
     const counterEl = trackEl.querySelector('.dh-counter-val');
 
-    // Master 3-Act Scroll Timeline
+    // Master 3-Act Scroll Timeline (GPU-only transform/opacity, crisp scrub with Lenis)
     const scrollTl = gsap.timeline({
       scrollTrigger: {
         id: 'dhCinematicHero',
         trigger: trackEl,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: 1,
+        scrub: 0.35,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
-          setHeaderDark(self.progress > 0.14 && self.progress < 0.995);
+          setHeaderDark(self.progress > 0.16 && self.progress < 0.995);
           if (self.progress > 0.04) {
             const cue = trackEl.querySelector('.dh-scroll-cue');
             if (cue) cue.style.display = 'none';
@@ -3089,65 +3076,57 @@ function initDitherCinematicHero() {
       }
     });
 
-    // ACT 1 -> ACT 2: Blur out typography, go straight into Obsidian card + 3D QuickBite iPhone
+    // ACT 1 -> ACT 2: Seamless crossfade straight into full-bleed Obsidian + QuickBite 3D iPhone
     scrollTl
-      .to(['.dh-hero-text-wrapper', '.dh-bg-grid'], { scale: 1.14, filter: 'blur(18px)', opacity: 0.18, ease: 'power2.inOut', duration: 1.6 }, 0)
-      .to('.dh-scroll-cue', { autoAlpha: 0, y: 12, ease: 'power2.out', duration: 0.5 }, 0)
-      .to('.dh-main-card', { y: 0, ease: 'power3.inOut', duration: 1.6 }, 0)
-      .to('.dh-main-card', { width: '100%', height: '100%', borderRadius: '0px', ease: 'power3.inOut', duration: 1.3 }, 0.7)
-
-      // ACT 2: 3D iPhone QuickBite showcase + counter + floating badges
+      .to('.dh-hero-text-wrapper', { y: -48, scale: 1.05, autoAlpha: 0, ease: 'power2.inOut', duration: 1.2 }, 0)
+      .to('.dh-bg-grid', { autoAlpha: 0, ease: 'power2.inOut', duration: 1.0 }, 0)
+      .to('.dh-scroll-cue', { autoAlpha: 0, y: 12, ease: 'power2.out', duration: 0.4 }, 0)
+      .set('.dh-main-card', { pointerEvents: 'auto' }, 0.2)
+      .to('.dh-main-card', { autoAlpha: 1, ease: 'power2.inOut', duration: 1.1 }, 0.2)
       .fromTo('.dh-mockup-scroll-wrapper',
-        { y: 260, z: -420, rotationX: 42, rotationY: -24, autoAlpha: 0, scale: 0.65 },
-        { y: 0, z: 0, rotationX: 0, rotationY: 0, autoAlpha: 1, scale: 1, ease: 'expo.out', duration: 2.1 },
-        '-=0.9'
+        { y: 90, autoAlpha: 0, scale: 0.9 },
+        { y: 0, autoAlpha: 1, scale: 1, ease: 'power3.out', duration: 1.4 },
+        0.25
       )
       .fromTo('.dh-phone-widget',
-        { y: 34, autoAlpha: 0, scale: 0.96 },
-        { y: 0, autoAlpha: 1, scale: 1, stagger: 0.12, ease: 'back.out(1.2)', duration: 1.2 },
-        '-=1.4'
+        { y: 20, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, stagger: 0.08, ease: 'power2.out', duration: 0.9 },
+        0.4
       )
       .to(metricObj, {
         val: 35,
-        duration: 1.2,
+        duration: 1.0,
         ease: 'expo.out',
         onUpdate: () => {
           if (counterEl) counterEl.textContent = String(Math.round(metricObj.val));
         }
-      }, '-=1.6')
+      }, 0.5)
       .fromTo('.dh-floating-badge',
-        { y: 80, autoAlpha: 0, scale: 0.75, rotationZ: -8 },
-        { y: 0, autoAlpha: 1, scale: 1, rotationZ: 0, ease: 'back.out(1.4)', duration: 1.3, stagger: 0.16 },
-        '-=1.8'
+        { y: 36, autoAlpha: 0, scale: 0.9 },
+        { y: 0, autoAlpha: 1, scale: 1, ease: 'power3.out', duration: 1.0, stagger: 0.12 },
+        0.55
       )
-      .fromTo('.dh-card-left-text', { x: -48, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: 'power4.out', duration: 1.3 }, '-=1.4')
-      .fromTo('.dh-card-right-text', { x: 48, autoAlpha: 0, scale: 0.84 }, { x: 0, autoAlpha: 1, scale: 1, ease: 'expo.out', duration: 1.3 }, '<')
-      .to({}, { duration: 1.8 })
+      .fromTo('.dh-card-left-text', { x: -32, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: 'power3.out', duration: 1.1 }, 0.45)
+      .fromTo('.dh-card-right-text', { x: 32, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: 'power3.out', duration: 1.1 }, 0.45)
+      .to({}, { duration: 1.6 })
 
-      // ACT 2 -> ACT 3: Glide card cleanly off top into centered Dither Wave CTA
+      // ACT 2 -> ACT 3: Simultaneous seamless crossfade into centered Dither Wave CTA
       .set('.dh-hero-text-wrapper', { autoAlpha: 0 })
-      .set('.dh-cta-wrapper', { autoAlpha: 1 })
-      .to({}, { duration: 0.3 })
-
-      // Separate .dh-floating-badge from Z-axis outro (prevents backdrop-filter render glitch)
-      .to(['.dh-mockup-scroll-wrapper', '.dh-card-left-text', '.dh-card-right-text'], {
-        scale: 0.9, y: -36, z: -180, autoAlpha: 0, ease: 'power3.in', duration: 1.05, stagger: 0.05
-      }, 'outro')
-      .to('.dh-floating-badge', {
-        scale: 0.9, y: -36, autoAlpha: 0, ease: 'power3.in', duration: 1.05, stagger: 0.05
-      }, 'outro')
-
-      .to('.dh-main-card', {
-        width: () => getCollapsedCardMetrics().width,
-        height: () => getCollapsedCardMetrics().height,
-        y: () => -window.innerHeight - 260,
+      .to(['.dh-mockup-scroll-wrapper', '.dh-card-left-text', '.dh-card-right-text', '.dh-floating-badge', '.dh-main-card'], {
+        y: -30,
         autoAlpha: 0,
-        borderRadius: () => `${getCollapsedCardMetrics().borderRadius}px`,
-        ease: 'power3.inOut',
-        duration: 1.5
-      }, 'pullback')
-      .to('.dh-cta-wrapper', { scale: 1, filter: 'blur(0px)', ease: 'expo.inOut', duration: 1.5 }, 'pullback')
-      .to({}, { duration: 0.7 });
+        ease: 'power2.inOut',
+        duration: 1.1
+      }, 'toCta')
+      .set('.dh-main-card', { pointerEvents: 'none' }, 'toCta+=1.1')
+      .to('.dh-cta-wrapper', {
+        autoAlpha: 1,
+        scale: 1,
+        y: 0,
+        ease: 'power2.out',
+        duration: 1.2
+      }, 'toCta')
+      .to({}, { duration: 0.8 });
   }, trackEl);
 
   // 4. QuickBite iPhone Screen Switcher (Menu · Cart · Offer)
