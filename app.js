@@ -3082,7 +3082,7 @@ function initDitherCinematicHero() {
     gsap.set(['.dh-card-left-text', '.dh-card-right-text', '.dh-mockup-scroll-wrapper', '.dh-floating-badge', '.dh-phone-widget'], { autoAlpha: 0 });
     gsap.set('.dh-cta-wrapper', { autoAlpha: 0, scale: 0.96, y: 24 });
     gsap.set('.dh-wave-art', { y: 44, scale: 1.06, transformOrigin: '50% 0%' });
-    gsap.set(['.dh-cta-heading', '.dh-cta-desc', '.dh-dbutton-row'], { autoAlpha: 0, y: 20 });
+    gsap.set(['.dh-cta-heading', '.dh-cta-desc', '.dh-dbutton-row', '.dh-animo-reel-wrap'], { autoAlpha: 0, y: 20 });
 
     // Opening Intro Timeline
     const introTl = gsap.timeline({ delay: 0.25 });
@@ -3199,7 +3199,7 @@ function initDitherCinematicHero() {
         ease: 'power2.out',
         duration: 1.3
       }, 'toCta')
-      .to(['.dh-cta-heading', '.dh-cta-desc', '.dh-dbutton-row'], {
+      .to(['.dh-cta-heading', '.dh-cta-desc', '.dh-dbutton-row', '.dh-animo-reel-wrap'], {
         autoAlpha: 1,
         y: 0,
         stagger: 0.12,

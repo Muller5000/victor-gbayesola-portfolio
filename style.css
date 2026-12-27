@@ -9205,3 +9205,85 @@ body.about-page {
     opacity: 1;
   }
 }
+
+/* --- Act 3 Framed Animo Motion Reel --- */
+.dh-wave--centered .dh-wave-content {
+  height: 100%;
+  justify-content: center;
+  gap: clamp(10px, 1.6vh, 18px);
+  padding: clamp(72px, 9.5vh, 100px) 20px clamp(20px, 3vh, 36px);
+}
+
+.dh-wave--centered .dh-cta-heading {
+  margin-bottom: 0;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+}
+
+.dh-wave--centered .dh-cta-desc {
+  margin-bottom: 4px;
+  font-size: clamp(0.92rem, 1.25vw, 1.05rem);
+}
+
+.dh-animo-reel-wrap {
+  position: relative;
+  display: block;
+  width: min(720px, 88vw);
+  max-height: 38vh;
+  aspect-ratio: 16 / 9;
+  margin-top: clamp(8px, 1.4vh, 16px);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #09090b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+}
+
+.dh-animo-reel-wrap:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 85, 0, 0.55);
+}
+
+.dh-animo-reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dh-animo-reel-badge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(9, 9, 11, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.dh-animo-reel-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff5500;
+  box-shadow: 0 0 8px rgba(255, 85, 0, 0.9);
+}
+
+@media (max-width: 600px) {
+  .dh-animo-reel-wrap {
+    width: 92vw;
+    max-height: 30vh;
+    border-radius: 14px;
+  }
+}
