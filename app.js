@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTofTypewriter();
   initHeroParticleTitle();
   initTofLetterboxCarousel();
+  initDitherCinematicHero();
   initTofHorizontalParallax();
   initTofFaqAccordion();
   initTofHeaderScroll();
@@ -2415,11 +2416,11 @@ function initTofHeaderScroll() {
   if (header) {
     window.addEventListener('scroll', () => {
       if (window.scrollY > 30) {
-        header.style.backgroundColor = 'rgba(255, 255, 255, 0.96)';
-        header.style.borderBottomColor = 'rgba(9, 9, 11, 0.08)';
+        header.classList.add('is-scrolled');
+        // handled by .tof-header.is-scrolled
       } else {
-        header.style.backgroundColor = 'rgba(255, 255, 255, 0.90)';
-        header.style.borderBottomColor = 'rgba(9, 9, 11, 0.05)';
+        header.classList.remove('is-scrolled');
+        // handled by .tof-header
       }
     }, { passive: true });
   }
@@ -2941,6 +2942,263 @@ function initContactForms() {
 }
 
 // In case DOM is already loaded
+/* ==========================================================================
+   DITHERING SCROLL ANIMATED HERO (Native GSAP ScrollTrigger Choreography)
+   Ported from @jahed's CinematicHero · Kinetic Tangerine + Obsidian
+   ========================================================================== */
+function initDitherCinematicHero() {
+  const trackEl = document.getElementById('hero');
+  if (!trackEl || !trackEl.classList.contains('dh-hero-track')) return;
+  if (trackEl.dataset.dhInitialized === 'true') return;
+  trackEl.dataset.dhInitialized = 'true';
+
+  const header = document.querySelector('.tof-header');
+  const mainCard = document.getElementById('dh-main-card');
+  const mockupEl = document.getElementById('dh-iphone-mockup');
+  const waveContent = trackEl.querySelector('.dh-wave--docked .dh-wave-content');
+
+  // Helper to toggle dark glass header state cleanly
+  const setHeaderDark = (isDark) => {
+    if (!header) return;
+    header.classList.toggle('dh-header-dark', isDark);
+  };
+
+  // Reduced motion: show a crisp static hero with zero scrubbed motion
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+    trackEl.querySelectorAll('.dh-gsap-reveal').forEach((el) => {
+      el.style.visibility = 'visible';
+      el.style.opacity = '1';
+    });
+    const scrollCue = trackEl.querySelector('.dh-scroll-cue');
+    if (scrollCue) scrollCue.style.display = 'none';
+    const counter = trackEl.querySelector('.dh-counter-val');
+    if (counter) counter.textContent = '35';
+    const ring = trackEl.querySelector('.dh-progress-ring');
+    if (ring) ring.style.strokeDashoffset = '18';
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Kill previous trigger if hot-reloaded
+  const existingST = ScrollTrigger.getById('dhCinematicHero');
+  if (existingST) existingST.kill();
+
+  // Keep ScrollTrigger in sync with Lenis smooth scroll
+  if (window.lenisInstance && typeof window.lenisInstance.on === 'function' && !window._dhLenisBound) {
+    window._dhLenisBound = true;
+    window.lenisInstance.on('scroll', () => ScrollTrigger.update());
+  }
+
+  // 1. High-Performance Mouse Sheen & 3D iPhone Tilt
+  let mouseRafId = 0;
+  const handleMouseMove = (e) => {
+    if (mouseRafId) cancelAnimationFrame(mouseRafId);
+    mouseRafId = requestAnimationFrame(() => {
+      if (!mainCard) return;
+      const rect = mainCard.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
+      mainCard.style.setProperty('--mouse-x', `${mouseX}px`);
+      mainCard.style.setProperty('--mouse-y', `${mouseY}px`);
+
+      if (mockupEl) {
+        const trackRect = trackEl.getBoundingClientRect();
+        // Only tilt while the hero is actively on screen
+        if (trackRect.bottom > 0 && trackRect.top < window.innerHeight) {
+          const xVal = (e.clientX / window.innerWidth - 0.5) * 2;
+          const yVal = (e.clientY / window.innerHeight - 0.5) * 2;
+          gsap.to(mockupEl, {
+            rotationY: xVal * 12,
+            rotationX: -yVal * 12,
+            ease: 'power3.out',
+            duration: 1.1,
+            overwrite: 'auto'
+          });
+        }
+      }
+    });
+  };
+  window.addEventListener('mousemove', handleMouseMove, { passive: true });
+
+  // 2. Responsive Card Geometry Calculators (16:9 Animo Reel)
+  const cardAspectRatio = 16 / 9;
+
+  const getCollapsedCardMetrics = () => {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const mobile = vw < 768;
+    const maxW = vw * (mobile ? 0.92 : 0.8);
+    const maxH = vh * (mobile ? 0.72 : 0.78);
+    const width = Math.min(maxW, maxH * cardAspectRatio);
+    const height = width / cardAspectRatio;
+    return {
+      width: Math.round(width),
+      height: Math.round(height),
+      borderRadius: mobile ? 20 : 32
+    };
+  };
+
+  const getDockedCardMetrics = () => {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const mobile = vw < 768;
+    const stickyEl = trackEl.querySelector('.dh-sticky');
+    const measuredBottom = (waveContent && stickyEl)
+      ? Math.ceil(waveContent.getBoundingClientRect().bottom - stickyEl.getBoundingClientRect().top)
+      : 0;
+    const fallbackReserve = mobile
+      ? Math.min(Math.max(vh * 0.44, 300), vh * 0.52)
+      : Math.min(Math.max(vh * 0.42, 310), 390);
+    const topReserve = Math.max(fallbackReserve, measuredBottom + (mobile ? 22 : 28));
+    const bottomMargin = mobile ? 24 : 34;
+    const availH = Math.max(150, vh - topReserve - bottomMargin);
+    const maxW = mobile ? vw * 0.92 : Math.min(vw * 0.76, 920);
+    const width = Math.min(maxW, availH * cardAspectRatio);
+    const height = width / cardAspectRatio;
+    const remainingCenterY = topReserve + availH / 2;
+    const topAnchoredCenterY = topReserve + height / 2 + 8;
+    const targetCenterY = mobile
+      ? Math.min(remainingCenterY, topAnchoredCenterY)
+      : remainingCenterY;
+    return {
+      width: Math.round(width),
+      height: Math.round(height),
+      y: Math.round(targetCenterY - vh / 2),
+      borderRadius: mobile ? 16 : 24
+    };
+  };
+
+  // 3. GSAP Context: Intro + 3-Act ScrollTrigger Choreography
+  const ctx = gsap.context(() => {
+    const initialCard = getCollapsedCardMetrics();
+
+    // Initial hidden/start states
+    gsap.set('.dh-eyebrow', { autoAlpha: 0, y: 18 });
+    gsap.set('.dh-text-track', { autoAlpha: 0, y: 54, scale: 0.88, filter: 'blur(18px)', rotationX: -18 });
+    gsap.set('.dh-text-days', { autoAlpha: 1, clipPath: 'inset(-30% 100% -30% -10%)' });
+    gsap.set('.dh-scroll-cue', { autoAlpha: 0, y: 10 });
+    gsap.set('.dh-main-card', {
+      y: window.innerHeight + 180,
+      width: initialCard.width,
+      height: initialCard.height,
+      borderRadius: `${initialCard.borderRadius}px`,
+      autoAlpha: 1
+    });
+    gsap.set('.dh-card-cover-overlay', { autoAlpha: 1, scale: 1 });
+    gsap.set(['.dh-card-left-text', '.dh-card-right-text', '.dh-mockup-scroll-wrapper', '.dh-floating-badge', '.dh-phone-widget'], { autoAlpha: 0 });
+    gsap.set('.dh-cta-wrapper', { autoAlpha: 0, scale: 0.84, filter: 'blur(26px)' });
+
+    // Opening Intro Timeline
+    const introTl = gsap.timeline({ delay: 0.25 });
+    introTl
+      .to('.dh-eyebrow', { duration: 0.9, autoAlpha: 1, y: 0, ease: 'power3.out' })
+      .to('.dh-text-track', { duration: 1.5, autoAlpha: 1, y: 0, scale: 1, filter: 'blur(0px)', rotationX: 0, ease: 'expo.out' }, '-=0.65')
+      .to('.dh-text-days', { duration: 1.25, clipPath: 'inset(-30% -10% -30% -10%)', ease: 'power4.inOut' }, '-=0.9')
+      .set('.dh-text-days', { clearProps: 'clipPath' })
+      .to('.dh-scroll-cue', { duration: 0.7, autoAlpha: 1, y: 0, ease: 'power2.out' }, '-=0.5');
+
+    // Counter tween object (avoids DOM snap jitter on scrub reverse)
+    const metricObj = { val: 0 };
+    const counterEl = trackEl.querySelector('.dh-counter-val');
+
+    // Master 3-Act Scroll Timeline
+    const scrollTl = gsap.timeline({
+      scrollTrigger: {
+        id: 'dhCinematicHero',
+        trigger: trackEl,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          setHeaderDark(self.progress > 0.14 && self.progress < 0.995);
+        },
+        onLeave: () => setHeaderDark(false),
+        onLeaveBack: () => setHeaderDark(false)
+      }
+    });
+
+    // ACT 1 -> ACT 2: Blur out typography, rise & expand Animo depth card
+    scrollTl
+      .to(['.dh-hero-text-wrapper', '.dh-bg-grid'], { scale: 1.14, filter: 'blur(18px)', opacity: 0.18, ease: 'power2.inOut', duration: 2 }, 0)
+      .to('.dh-scroll-cue', { autoAlpha: 0, y: 12, ease: 'power2.out', duration: 0.6 }, 0)
+      .to('.dh-main-card', { y: 0, ease: 'power3.inOut', duration: 2 }, 0)
+      .to({}, { duration: 0.45 })
+      .to('.dh-main-card', { width: '100%', height: '100%', borderRadius: '0px', ease: 'power3.inOut', duration: 1.5 }, 'expand')
+      .to('.dh-card-cover-overlay', { autoAlpha: 0, scale: 1.05, ease: 'power2.inOut', duration: 1.05 }, 'expand')
+
+      // ACT 2: 3D iPhone QuickBite showcase + counter + floating badges
+      .fromTo('.dh-mockup-scroll-wrapper',
+        { y: 260, z: -420, rotationX: 42, rotationY: -24, autoAlpha: 0, scale: 0.65 },
+        { y: 0, z: 0, rotationX: 0, rotationY: 0, autoAlpha: 1, scale: 1, ease: 'expo.out', duration: 2.3 },
+        '-=0.7'
+      )
+      .fromTo('.dh-phone-widget',
+        { y: 34, autoAlpha: 0, scale: 0.96 },
+        { y: 0, autoAlpha: 1, scale: 1, stagger: 0.14, ease: 'back.out(1.2)', duration: 1.3 },
+        '-=1.4'
+      )
+      .to('.dh-progress-ring', { strokeDashoffset: 18, duration: 1.8, ease: 'power3.inOut' }, '-=1.1')
+      .to(metricObj, {
+        val: 35,
+        duration: 1.8,
+        ease: 'expo.out',
+        onUpdate: () => {
+          if (counterEl) counterEl.textContent = String(Math.round(metricObj.val));
+        }
+      }, '-=1.8')
+      .fromTo('.dh-floating-badge',
+        { y: 80, autoAlpha: 0, scale: 0.75, rotationZ: -8 },
+        { y: 0, autoAlpha: 1, scale: 1, rotationZ: 0, ease: 'back.out(1.4)', duration: 1.4, stagger: 0.18 },
+        '-=1.8'
+      )
+      .fromTo('.dh-card-left-text', { x: -48, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: 'power4.out', duration: 1.4 }, '-=1.4')
+      .fromTo('.dh-card-right-text', { x: 48, autoAlpha: 0, scale: 0.84 }, { x: 0, autoAlpha: 1, scale: 1, ease: 'expo.out', duration: 1.4 }, '<')
+      .to({}, { duration: 2.0 })
+
+      // ACT 2 -> ACT 3: Swap to Kinetic Tangerine Dither Wave + dock Animo card
+      .set('.dh-hero-text-wrapper', { autoAlpha: 0 })
+      .set('.dh-cta-wrapper', { autoAlpha: 1 })
+      .to({}, { duration: 0.4 })
+
+      // Separate .dh-floating-badge from Z-axis outro (prevents backdrop-filter render glitch)
+      .to(['.dh-mockup-scroll-wrapper', '.dh-card-left-text', '.dh-card-right-text'], {
+        scale: 0.9, y: -36, z: -180, autoAlpha: 0, ease: 'power3.in', duration: 1.15, stagger: 0.05
+      }, 'outro')
+      .to('.dh-floating-badge', {
+        scale: 0.9, y: -36, autoAlpha: 0, ease: 'power3.in', duration: 1.15, stagger: 0.05
+      }, 'outro')
+
+      .to('.dh-main-card', {
+        width: () => getDockedCardMetrics().width,
+        height: () => getDockedCardMetrics().height,
+        y: () => getDockedCardMetrics().y,
+        borderRadius: () => `${getDockedCardMetrics().borderRadius}px`,
+        ease: 'expo.inOut',
+        duration: 1.7
+      }, 'pullback')
+      .to('.dh-card-cover-overlay', { autoAlpha: 1, scale: 1, ease: 'power2.inOut', duration: 1.2 }, 'pullback+=0.2')
+      .to('.dh-cta-wrapper', { scale: 1, filter: 'blur(0px)', ease: 'expo.inOut', duration: 1.7 }, 'pullback')
+      .to({}, { duration: 0.7 });
+  }, trackEl);
+
+  // Refresh ScrollTrigger once layout, fonts, and media settle
+  const refreshAll = () => {
+    if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+  };
+  requestAnimationFrame(refreshAll);
+  window.addEventListener('load', refreshAll, { once: true });
+
+  // Cleanly re-evaluate metrics on resize
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(refreshAll, 180);
+  }, { passive: true });
+}
+
 if (document.readyState === 'complete' || document.readyState === 'interactive') {
   initContactForms();
 }
