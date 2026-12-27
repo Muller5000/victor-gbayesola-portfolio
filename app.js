@@ -3140,15 +3140,14 @@ function initDitherCinematicHero() {
         { y: 0, autoAlpha: 1, scale: 1, stagger: 0.14, ease: 'back.out(1.2)', duration: 1.3 },
         '-=1.4'
       )
-      .to('.dh-progress-ring', { strokeDashoffset: 18, duration: 1.8, ease: 'power3.inOut' }, '-=1.1')
       .to(metricObj, {
         val: 35,
-        duration: 1.8,
+        duration: 1.2,
         ease: 'expo.out',
         onUpdate: () => {
           if (counterEl) counterEl.textContent = String(Math.round(metricObj.val));
         }
-      }, '-=1.8')
+      }, '-=1.6')
       .fromTo('.dh-floating-badge',
         { y: 80, autoAlpha: 0, scale: 0.75, rotationZ: -8 },
         { y: 0, autoAlpha: 1, scale: 1, rotationZ: 0, ease: 'back.out(1.4)', duration: 1.4, stagger: 0.18 },
@@ -3183,6 +3182,42 @@ function initDitherCinematicHero() {
       .to('.dh-cta-wrapper', { scale: 1, filter: 'blur(0px)', ease: 'expo.inOut', duration: 1.7 }, 'pullback')
       .to({}, { duration: 0.7 });
   }, trackEl);
+
+  // 4. QuickBite iPhone Screen Switcher (Menu · Cart · Offer)
+  const qbSlides = trackEl.querySelectorAll('.dh-qb-slide');
+  const qbTabs = trackEl.querySelectorAll('.dh-qb-tab');
+  if (qbSlides.length > 1 && qbTabs.length === qbSlides.length) {
+    let qbIndex = 0;
+    let qbTimer = 0;
+
+    const showQbSlide = (idx) => {
+      qbIndex = ((idx % qbSlides.length) + qbSlides.length) % qbSlides.length;
+      qbSlides.forEach((slide, i) => slide.classList.toggle('is-active', i === qbIndex));
+      qbTabs.forEach((tab, i) => {
+        const active = i === qbIndex;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+    };
+
+    const startQbCycle = () => {
+      if (prefersReducedMotion) return;
+      clearInterval(qbTimer);
+      qbTimer = setInterval(() => showQbSlide(qbIndex + 1), 3400);
+    };
+
+    qbTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = parseInt(tab.getAttribute('data-qb-target') || '0', 10);
+        showQbSlide(target);
+        startQbCycle();
+      });
+    });
+
+    mockupEl.addEventListener('mouseenter', () => clearInterval(qbTimer));
+    mockupEl.addEventListener('mouseleave', startQbCycle);
+    startQbCycle();
+  }
 
   // Refresh ScrollTrigger once layout, fonts, and media settle
   const refreshAll = () => {
