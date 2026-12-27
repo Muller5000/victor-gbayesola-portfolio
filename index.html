@@ -51,7 +51,7 @@
   </script>
   
   <!-- Preloads for Performance -->
-  <link rel="preload" href="style.css?v=33" as="style">
+  <link rel="preload" href="style.css?v=35" as="style">
   <link rel="preload" href="assets/profile.webp" as="image">
   <link rel="preload" href="assets/quickbite-home.webp" as="image">
   
@@ -66,7 +66,7 @@
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="style.css?v=35">
   
   <!-- Lenis Smooth Scroll CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
@@ -133,7 +133,7 @@
 
         <!-- ACT 3: ANIMATED DITHER WAVE & CTA FINALE -->
         <div class="dh-cta-wrapper dh-gsap-reveal">
-          <div class="dh-wave dh-wave--docked">
+          <div class="dh-wave dh-wave--centered">
             <svg class="dh-wave-art" viewBox="0 0 1280 760" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true">
               <defs>
                 <linearGradient id="dhw-main-sea" x1="0" y1="0" x2="0" y2="660" gradientUnits="userSpaceOnUse">
@@ -198,18 +198,6 @@
         <div class="dh-card-layer">
           <div class="dh-main-card dh-gsap-reveal" id="dh-main-card">
             <div class="dh-card-sheen" aria-hidden="true"></div>
-
-            <!-- Rising / Docked Cover Overlay: Animo 1440p Motion Reel -->
-            <div class="dh-card-cover-overlay">
-              <a href="#projects" class="dh-card-cover-link" aria-label="Explore selected work featuring the Animo 1440p motion reel">
-                <video src="assets/animo-grid-zoom-strip-1440p.mp4" autoplay loop muted playsinline preload="auto" class="dh-card-cover-video"></video>
-                <div class="dh-card-cover-vignette" aria-hidden="true"></div>
-                <span class="dh-card-cover-pill">
-                  <span>Animo Motion Reel · 1440p</span>
-                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" /></svg>
-                </span>
-              </a>
-            </div>
 
             <!-- 3-Column Stage inside Expanded Card -->
             <div class="dh-card-grid">
@@ -340,8 +328,9 @@
 
           <!-- Project 02: Finvera Platform -->
           <article class="ed-work-card">
-            <a href="case-study-finvera.html" class="ed-work-media" aria-label="Read Finvera Platform case study">
-              <img src="assets/finvera_thumb.webp" alt="Finvera Platform Design System & Interface Screens" loading="lazy" decoding="async" style="object-position: top center;">
+            <a href="case-study-finvera.html" class="ed-work-media ed-work-media--dual" aria-label="Read Finvera Platform case study">
+              <img src="assets/finvera-card-home.webp" alt="Finvera Platform — The Better Way to Save homepage" class="ed-work-img-primary" loading="lazy" decoding="async">
+              <img src="assets/finvera-card-services.webp" alt="Finvera Platform — Trade, Loan, and Wealth services suite" class="ed-work-img-hover" loading="lazy" decoding="async">
             </a>
             <div class="ed-work-meta">FINTECH &amp; DESIGN SYSTEM · <span class="ed-work-metric">TOKEN ARCHITECTURE</span></div>
             <h3 class="ed-work-title">Finvera Platform</h3>
@@ -775,7 +764,7 @@
   <!-- tsParticles Slim Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@3.3.0/tsparticles.slim.bundle.min.js"></script>
   <!-- Scripts -->
-  <script src="app.js?v=26"></script>
+  <script src="app.js?v=27"></script>
   <script src="coverflow.js"></script>
 </body>
 </html>
