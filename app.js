@@ -3021,6 +3021,49 @@ function initDitherCinematicHero() {
   };
   window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
+  // 1b. QuickBite iPhone Screen Switcher (Menu · Cart · Offer)
+  const qbSlides = trackEl.querySelectorAll('.dh-qb-slide');
+  const qbTabs = trackEl.querySelectorAll('.dh-qb-tab');
+  let qbIndex = 0;
+  let qbTimer = 0;
+  let manualOverrideUntil = 0;
+  let lastScrollSlide = -1;
+
+  const showQbSlide = (idx) => {
+    if (!qbSlides.length) return;
+    qbIndex = ((idx % qbSlides.length) + qbSlides.length) % qbSlides.length;
+    qbSlides.forEach((slide, i) => slide.classList.toggle('is-active', i === qbIndex));
+    qbTabs.forEach((tab, i) => {
+      const active = i === qbIndex;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+  };
+
+  const startQbCycle = () => {
+    if (prefersReducedMotion || qbSlides.length <= 1) return;
+    clearInterval(qbTimer);
+    qbTimer = setInterval(() => showQbSlide(qbIndex + 1), 3400);
+  };
+
+  if (qbSlides.length > 1 && qbTabs.length === qbSlides.length) {
+    qbTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = parseInt(tab.getAttribute('data-qb-target') || '0', 10);
+        manualOverrideUntil = Date.now() + 4000;
+        lastScrollSlide = target;
+        showQbSlide(target);
+        startQbCycle();
+      });
+    });
+
+    if (mockupEl) {
+      mockupEl.addEventListener('mouseenter', () => clearInterval(qbTimer));
+      mockupEl.addEventListener('mouseleave', startQbCycle);
+    }
+    startQbCycle();
+  }
+
   // 2. GSAP Context: Intro + Seamless GPU-Only 3-Act Choreography
   const ctx = gsap.context(() => {
     // Initial hidden/start states (full-bleed Obsidian layer — never a floating empty rectangle)
@@ -3038,6 +3081,8 @@ function initDitherCinematicHero() {
     });
     gsap.set(['.dh-card-left-text', '.dh-card-right-text', '.dh-mockup-scroll-wrapper', '.dh-floating-badge', '.dh-phone-widget'], { autoAlpha: 0 });
     gsap.set('.dh-cta-wrapper', { autoAlpha: 0, scale: 0.96, y: 24 });
+    gsap.set('.dh-wave-art', { y: 44, scale: 1.06, transformOrigin: '50% 0%' });
+    gsap.set(['.dh-cta-heading', '.dh-cta-desc', '.dh-dbutton-row'], { autoAlpha: 0, y: 20 });
 
     // Opening Intro Timeline
     const introTl = gsap.timeline({ delay: 0.25 });
@@ -3070,22 +3115,33 @@ function initDitherCinematicHero() {
             const cue = trackEl.querySelector('.dh-scroll-cue');
             if (cue) cue.style.display = '';
           }
+
+          if (qbSlides.length === 3 && Date.now() > manualOverrideUntil && self.progress >= 0.28 && self.progress <= 0.74) {
+            const targetSlide = self.progress < 0.43 ? 0 : self.progress < 0.58 ? 1 : 2;
+            if (targetSlide !== lastScrollSlide) {
+              lastScrollSlide = targetSlide;
+              showQbSlide(targetSlide);
+            }
+          }
         },
         onLeave: () => setHeaderDark(false),
         onLeaveBack: () => setHeaderDark(false)
       }
     });
 
-    // ACT 1 -> ACT 2: Seamless crossfade straight into full-bleed Obsidian + QuickBite 3D iPhone
+    // ACT 1 -> ACT 2: Kinetic headline split straight into full-bleed Obsidian + QuickBite 3D iPhone
     scrollTl
-      .to('.dh-hero-text-wrapper', { y: -48, scale: 1.05, autoAlpha: 0, ease: 'power2.inOut', duration: 1.2 }, 0)
+      .to('.dh-eyebrow', { y: -28, autoAlpha: 0, ease: 'power2.inOut', duration: 0.9 }, 0)
+      .to('.dh-text-track', { x: -64, y: -22, autoAlpha: 0, ease: 'power2.inOut', duration: 1.15 }, 0)
+      .to('.dh-text-days', { x: 64, y: 18, autoAlpha: 0, ease: 'power2.inOut', duration: 1.15 }, 0)
+      .to('.dh-hero-text-wrapper', { autoAlpha: 0, ease: 'power2.inOut', duration: 1.15 }, 0.05)
       .to('.dh-bg-grid', { autoAlpha: 0, ease: 'power2.inOut', duration: 1.0 }, 0)
       .to('.dh-scroll-cue', { autoAlpha: 0, y: 12, ease: 'power2.out', duration: 0.4 }, 0)
       .set('.dh-main-card', { pointerEvents: 'auto' }, 0.2)
       .to('.dh-main-card', { autoAlpha: 1, ease: 'power2.inOut', duration: 1.1 }, 0.2)
       .fromTo('.dh-mockup-scroll-wrapper',
-        { y: 90, autoAlpha: 0, scale: 0.9 },
-        { y: 0, autoAlpha: 1, scale: 1, ease: 'power3.out', duration: 1.4 },
+        { y: 90, autoAlpha: 0, scale: 0.9, rotationY: -7, rotationX: 4 },
+        { y: 8, autoAlpha: 1, scale: 1, rotationY: -7, rotationX: 4, ease: 'power3.out', duration: 1.4 },
         0.25
       )
       .fromTo('.dh-phone-widget',
@@ -3108,9 +3164,20 @@ function initDitherCinematicHero() {
       )
       .fromTo('.dh-card-left-text', { x: -32, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: 'power3.out', duration: 1.1 }, 0.45)
       .fromTo('.dh-card-right-text', { x: 32, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: 'power3.out', duration: 1.1 }, 0.45)
-      .to({}, { duration: 1.6 })
 
-      // ACT 2 -> ACT 3: Simultaneous seamless crossfade into centered Dither Wave CTA
+      // ACT 2 DEPTH: Scroll-linked 3D iPhone tilt & badge/copy parallax
+      .addLabel('act2Depth')
+      .fromTo('.dh-mockup-scroll-wrapper',
+        { rotationY: -7, rotationX: 4, y: 8 },
+        { rotationY: 7, rotationX: -3, y: -10, ease: 'none', duration: 1.8 },
+        'act2Depth'
+      )
+      .to('.dh-badge-tl', { y: -18, ease: 'none', duration: 1.8 }, 'act2Depth')
+      .to('.dh-badge-br', { y: 16, ease: 'none', duration: 1.8 }, 'act2Depth')
+      .to('.dh-card-left-text', { y: -10, ease: 'none', duration: 1.8 }, 'act2Depth')
+      .to('.dh-card-right-text', { y: 10, ease: 'none', duration: 1.8 }, 'act2Depth')
+
+      // ACT 2 -> ACT 3: Simultaneous seamless crossfade into living Dither Wave CTA
       .set('.dh-hero-text-wrapper', { autoAlpha: 0 })
       .to(['.dh-mockup-scroll-wrapper', '.dh-card-left-text', '.dh-card-right-text', '.dh-floating-badge', '.dh-main-card'], {
         y: -30,
@@ -3124,46 +3191,23 @@ function initDitherCinematicHero() {
         scale: 1,
         y: 0,
         ease: 'power2.out',
-        duration: 1.2
+        duration: 1.1
       }, 'toCta')
+      .to('.dh-wave-art', {
+        y: 0,
+        scale: 1,
+        ease: 'power2.out',
+        duration: 1.3
+      }, 'toCta')
+      .to(['.dh-cta-heading', '.dh-cta-desc', '.dh-dbutton-row'], {
+        autoAlpha: 1,
+        y: 0,
+        stagger: 0.12,
+        ease: 'power3.out',
+        duration: 0.9
+      }, 'toCta+=0.2')
       .to({}, { duration: 0.8 });
   }, trackEl);
-
-  // 4. QuickBite iPhone Screen Switcher (Menu · Cart · Offer)
-  const qbSlides = trackEl.querySelectorAll('.dh-qb-slide');
-  const qbTabs = trackEl.querySelectorAll('.dh-qb-tab');
-  if (qbSlides.length > 1 && qbTabs.length === qbSlides.length) {
-    let qbIndex = 0;
-    let qbTimer = 0;
-
-    const showQbSlide = (idx) => {
-      qbIndex = ((idx % qbSlides.length) + qbSlides.length) % qbSlides.length;
-      qbSlides.forEach((slide, i) => slide.classList.toggle('is-active', i === qbIndex));
-      qbTabs.forEach((tab, i) => {
-        const active = i === qbIndex;
-        tab.classList.toggle('is-active', active);
-        tab.setAttribute('aria-selected', String(active));
-      });
-    };
-
-    const startQbCycle = () => {
-      if (prefersReducedMotion) return;
-      clearInterval(qbTimer);
-      qbTimer = setInterval(() => showQbSlide(qbIndex + 1), 3400);
-    };
-
-    qbTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const target = parseInt(tab.getAttribute('data-qb-target') || '0', 10);
-        showQbSlide(target);
-        startQbCycle();
-      });
-    });
-
-    mockupEl.addEventListener('mouseenter', () => clearInterval(qbTimer));
-    mockupEl.addEventListener('mouseleave', startQbCycle);
-    startQbCycle();
-  }
 
   // Refresh ScrollTrigger once layout, fonts, and media settle
   const refreshAll = () => {
