@@ -51,7 +51,7 @@
   </script>
   
   <!-- Preloads for Performance -->
-  <link rel="preload" href="style.css?v=28" as="style">
+  <link rel="preload" href="style.css?v=31" as="style">
   <link rel="preload" href="assets/profile.webp" as="image">
   <link rel="preload" href="assets/project 1.webp" as="image">
   
@@ -66,7 +66,7 @@
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=28">
+  <link rel="stylesheet" href="style.css?v=31">
   
   <!-- Lenis Smooth Scroll CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
@@ -98,10 +98,10 @@
   <!-- Minimalist Mobile Navigation Overlay -->
   <div class="tof-nav-overlay" id="tof-nav-overlay">
     <div class="tof-nav-links">
-      <a href="about.html" class="tof-nav-item">About Me</a>
       <a href="#projects" class="tof-nav-item">Selected Work</a>
-      <a href="#capabilities" class="tof-nav-item">Disciplines</a>
-      <a href="#mechanics" class="tof-nav-item">Process & FAQ</a>
+      <a href="#capabilities" class="tof-nav-item">Approach</a>
+      <a href="#mechanics" class="tof-nav-item">FAQ</a>
+      <a href="about.html" class="tof-nav-item">About Me</a>
       <a href="#contact" class="tof-nav-item">Start a Project</a>
     </div>
   </div>
@@ -397,361 +397,193 @@
       </div>
     </section>
 
-    <!-- ═══ 2. BRAND INTRO (2-Column Split on White) ═══ -->
-    <section class="tof-brand-intro">
-      <div class="tof-container tof-intro-grid">
-        <div class="tof-intro-left">
-          <p class="tof-intro-bio">
-            I bridge the gap between behavioral economics and high-fidelity interaction design. Partnering with ambitious founders and engineering teams, I turn complex data into intuitive consumer interfaces, venture pitch decks, and brand systems that earn market authority.
-          </p>
-          <div>
-            <a href="about.html" class="tof-pill-dark">
-              <span>About Me</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </a>
+    <!-- ═══ 2. SELECTED WORK (Clean 2-Column Editorial Grid) ═══ -->
+    <section class="ed-work-section" id="projects">
+      <div class="tof-container">
+        <div class="ed-section-header">
+          <div class="ed-section-header-left">
+            <span class="tof-tag">SELECTED WORK</span>
+            <h2 class="ed-section-heading">Curated case studies, built to move metrics.</h2>
           </div>
-        </div>
-        <div class="tof-intro-right">
-          <h2 class="tof-intro-headline">
-            Designing digital products and visual systems with <span class="tof-serif-italic">intention</span>, clarity, and enduring craft.
-          </h2>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ 3. CASE STUDIES (Horizontal Parallax Showcase) ═══ -->
-    <section class="tof-cases-section tof-horizontal-parallax-section" id="projects">
-      <div class="tof-container tof-cases-header">
-        <div class="tof-cases-header-left">
-          <span class="tof-tag" style="margin-bottom: 6px;">SELECTED WORK (06)</span>
-          <h3 class="tof-cases-headline">High-conversion products and brand systems, validated by metrics.</h3>
-        </div>
-        <div class="tof-header-cta">
-          <a href="https://www.behance.net/gbayesolavictor" target="_blank" rel="noopener noreferrer" class="tof-pill-white">
-            <span>Explore Archive</span>
+          <a href="https://www.behance.net/gbayesolavictor" target="_blank" rel="noopener noreferrer" class="tof-pill-dark ed-header-archive-link">
+            <span>Behance Archive</span>
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
           </a>
         </div>
-      </div>
 
-      <!-- Pinned Horizontal Parallax Viewport -->
-      <div class="tof-h-viewport" id="tof-h-viewport">
-        <div class="tof-h-track" id="tof-h-track">
+        <!-- 2x2 Flagship Case Study Grid -->
+        <div class="ed-work-grid">
 
-          <!-- Card 01: QuickBite -->
-          <article class="tof-h-card">
-            <div class="tof-h-card-inner">
-              <div class="tof-h-info">
-                <div class="tof-h-meta-top">
-                  <span class="tof-h-index">[ 01 / 06 ]</span>
-                  <span class="tof-h-sector">MOBILE PRODUCT & CONVERSION</span>
-                </div>
-                <h4 class="tof-h-title">QuickBite</h4>
-                <div class="tof-h-metric">
-                  <span class="tof-metric-badge"><i class="fa-solid fa-arrow-trend-up"></i> +35% Checkout Lift</span>
-                  <span class="tof-metric-sub">Across 25,000+ monthly mobile orders</span>
-                </div>
-                <p class="tof-h-desc">
-                  Engineered a 12-state checkout funnel to eliminate mobile decision fatigue. Redesigned customer rewards and driver telemetry to cut cart drop-off in high-density delivery routes.
-                </p>
-                <div class="tof-h-tags">
-                  <span>Figma Tokens</span>
-                  <span>iOS Mobile System</span>
-                  <span>Quantitative UX</span>
-                </div>
-                <div class="tof-h-cta">
-                  <a href="case-study-quickbite.html" class="tof-pill-accent">
-                    <span>Read Case Study</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </a>
-                </div>
-              </div>
-              <div class="tof-h-visual">
-                <div class="tof-h-parallax-media">
-                  <img src="assets/project 1.webp" alt="QuickBite Mobile Food Ordering App" class="tof-h-img">
-                </div>
-              </div>
+          <!-- Project 01: QuickBite -->
+          <article class="ed-work-card">
+            <a href="case-study-quickbite.html" class="ed-work-media" aria-label="Read QuickBite case study">
+              <img src="assets/project 1.webp" alt="QuickBite Mobile Food Ordering App" loading="lazy" decoding="async">
+            </a>
+            <div class="ed-work-meta">MOBILE UX · <span class="ed-work-metric">+35% CHECKOUT LIFT</span></div>
+            <h3 class="ed-work-title">QuickBite</h3>
+            <p class="ed-work-desc">12-state mobile checkout redesign that cut cart drop-off across 25,000+ monthly orders.</p>
+            <div class="ed-work-actions">
+              <a href="case-study-quickbite.html" class="ed-action-link">
+                <span>Read Case Study</span>
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg>
+              </a>
             </div>
           </article>
 
-          <!-- Card 02: Pulse Analytics -->
-          <article class="tof-h-card">
-            <div class="tof-h-card-inner">
-              <div class="tof-h-info">
-                <div class="tof-h-meta-top">
-                  <span class="tof-h-index">[ 02 / 06 ]</span>
-                  <span class="tof-h-sector">ENTERPRISE TELEMETRY & AI</span>
-                </div>
-                <h4 class="tof-h-title">Pulse Analytics</h4>
-                <div class="tof-h-metric">
-                  <span class="tof-metric-badge"><i class="fa-solid fa-bolt"></i> Live Telemetry Console</span>
-                  <span class="tof-metric-sub">Coca-Cola Nigeria Command Center</span>
-                </div>
-                <p class="tof-h-desc">
-                  Synthesized nationwide supply telemetry into an intuitive dark-canvas intelligence center. Unified real-time depot logistics, predictive dispatch, and anomaly alerts on a zero-lag interface.
-                </p>
-                <div class="tof-h-tags">
-                  <span>Dark Mode Architecture</span>
-                  <span>Data Density</span>
-                  <span>Next.js</span>
-                </div>
-                <div class="tof-h-cta">
-                  <a href="case-study-pulse.html" class="tof-pill-accent">
-                    <span>Read Case Study</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </a>
-                  <a href="https://cocacola-beta-seven.vercel.app/" target="_blank" rel="noopener noreferrer" class="tof-pill-white">
-                    <span>Open Live Demo</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                  </a>
-                </div>
-              </div>
-              <div class="tof-h-visual">
-                <div class="tof-h-parallax-media">
-                  <div class="browser-header">
-                    <div class="browser-dot"></div>
-                    <div class="browser-dot"></div>
-                    <div class="browser-dot"></div>
-                    <span class="browser-url-bar">pulse-command.vercel.app</span>
-                  </div>
-                  <iframe src="https://cocacola-beta-seven.vercel.app/" class="live-iframe" title="Pulse Analytics" loading="lazy"></iframe>
-                </div>
-              </div>
+          <!-- Project 02: Finvera Platform -->
+          <article class="ed-work-card">
+            <a href="case-study-finvera.html" class="ed-work-media" aria-label="Read Finvera Platform case study">
+              <img src="assets/finvera_thumb.webp" alt="Finvera Platform Design System & Interface Screens" loading="lazy" decoding="async" style="object-position: top center;">
+            </a>
+            <div class="ed-work-meta">FINTECH &amp; DESIGN SYSTEM · <span class="ed-work-metric">TOKEN ARCHITECTURE</span></div>
+            <h3 class="ed-work-title">Finvera Platform</h3>
+            <p class="ed-work-desc">Multi-theme institutional wealth platform with accessible token hierarchies and responsive Next.js layouts.</p>
+            <div class="ed-work-actions">
+              <a href="case-study-finvera.html" class="ed-action-link">
+                <span>Read Case Study</span>
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg>
+              </a>
+              <a href="https://finvera-zeta.vercel.app/" target="_blank" rel="noopener noreferrer" class="ed-action-link ed-action-link--muted">
+                <span>Live App</span>
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+              </a>
             </div>
           </article>
 
-          <!-- Card 03: Elektra Web3 -->
-          <article class="tof-h-card">
-            <div class="tof-h-card-inner">
-              <div class="tof-h-info">
-                <div class="tof-h-meta-top">
-                  <span class="tof-h-index">[ 03 / 06 ]</span>
-                  <span class="tof-h-sector">DEFI & CONVERSATIONAL FINTECH</span>
-                </div>
-                <h4 class="tof-h-title">Elektra Web3</h4>
-                <div class="tof-h-metric">
-                  <span class="tof-metric-badge"><i class="fa-solid fa-microphone-lines"></i> Voice-Prompted DeFi Flow</span>
-                  <span class="tof-metric-sub">Multi-chain swaps, conversational transfers & live telemetry</span>
-                </div>
-                <p class="tof-h-desc">
-                  Architected a conversational Web3 mobile banking experience that demystifies decentralized finance. Seamlessly combines natural-language voice transfers, instant token swaps, and institutional real-time portfolio analytics into an OLED dark-mode interface.
-                </p>
-                <div class="tof-h-tags">
-                  <span>Web3 / DeFi</span>
-                  <span>Voice AI UX</span>
-                  <span>Mobile Fintech</span>
-                  <span>Design System</span>
-                </div>
-                <div class="tof-h-cta">
-                  <a href="case-study-elektra.html" class="tof-pill-accent">
-                    <span>Read Case Study</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </a>
-                  <button type="button" class="tof-pill-white" onclick="openElektraGalleryModal('core')">
-                    <span>View Designs</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
-                  </button>
-                </div>
-              </div>
-              <div class="tof-h-visual" style="background: #ffffff;">
-                <div class="tof-h-parallax-media">
-                  <img src="assets/elektra-core.jpg" alt="Elektra Web3 Mobile Crypto App" class="tof-h-img" style="object-fit: contain; width: 100%; height: 100%; padding: 16px;">
-                </div>
-              </div>
+          <!-- Project 03: Elektra Web3 -->
+          <article class="ed-work-card">
+            <button type="button" class="ed-work-media ed-work-media--contain" onclick="openElektraGalleryModal('core')" aria-label="Inspect Elektra Web3 screens">
+              <img src="assets/elektra-core.jpg" alt="Elektra Web3 Mobile Crypto App" loading="lazy" decoding="async">
+            </button>
+            <div class="ed-work-meta">DEFI &amp; VOICE AI · <span class="ed-work-metric">MOBILE FINTECH</span></div>
+            <h3 class="ed-work-title">Elektra Web3</h3>
+            <p class="ed-work-desc">Conversational Web3 wallet combining natural-language voice transfers with multi-chain swaps.</p>
+            <div class="ed-work-actions">
+              <a href="case-study-elektra.html" class="ed-action-link">
+                <span>Read Case Study</span>
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg>
+              </a>
+              <button type="button" class="ed-action-link ed-action-link--muted ed-action-btn" onclick="openElektraGalleryModal('core')">
+                <span>View Screens</span>
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m13 13-2.8-2.8"/></svg>
+              </button>
             </div>
           </article>
 
-          <!-- Card 04: Ventura -->
-          <article class="tof-h-card">
-            <div class="tof-h-card-inner">
-              <div class="tof-h-info">
-                <div class="tof-h-meta-top">
-                  <span class="tof-h-index">[ 04 / 06 ]</span>
-                  <span class="tof-h-sector">VENTURE CAPITAL & PITCH DECK</span>
-                </div>
-                <h4 class="tof-h-title">Ventura Ecosystem</h4>
-                <div class="tof-h-metric">
-                  <span class="tof-metric-badge"><i class="fa-solid fa-chart-line"></i> $2M Seed Capital Unlocked</span>
-                  <span class="tof-metric-sub">Closed oversubscribed in 6 weeks</span>
-                </div>
-                <p class="tof-h-desc">
-                  Architected the institutional brand identity and 18-slide investor presentation deck for Ventura. Translated complex multi-market freight logistics mechanics into an undeniable growth narrative.
-                </p>
-                <div class="tof-h-tags">
-                  <span>Venture Strategy</span>
-                  <span>Investor Deck</span>
-                  <span>IP Governance</span>
-                </div>
-                <div class="tof-h-cta">
-                  <a href="case-study-ventura.html" class="tof-pill-accent">
-                    <span>Read Case Study</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </a>
-                </div>
-              </div>
-              <div class="tof-h-visual">
-                <div class="tof-h-parallax-media">
-                  <img src="assets/project 3.webp" alt="Ventura Ecosystem Pitch Deck" class="tof-h-img">
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 05: Animo Brand System -->
-          <article class="tof-h-card">
-            <div class="tof-h-card-inner">
-              <div class="tof-h-info">
-                <div class="tof-h-meta-top">
-                  <span class="tof-h-index">[ 05 / 06 ]</span>
-                  <span class="tof-h-sector">KINETIC IDENTITY & MOTION REEL</span>
-                </div>
-                <h4 class="tof-h-title">Animo Brand System</h4>
-                <div class="tof-h-metric">
-                  <span class="tof-metric-badge"><i class="fa-solid fa-film"></i> 1440p Motion System</span>
-                  <span class="tof-metric-sub">Modular typographic grid animation</span>
-                </div>
-                <p class="tof-h-desc">
-                  Crafted a kinetic typographic design system bridging bold editorial Swiss layout rules with fluid, physics-driven video motion. Built for high-tempo digital broadcasts and social identity.
-                </p>
-                <div class="tof-h-tags">
-                  <span>Motion Architecture</span>
-                  <span>Swiss Typography</span>
-                  <span>Broadcast Reel</span>
-                </div>
-                <div class="tof-h-cta">
-                  <a href="https://www.behance.net/gbayesolavictor" target="_blank" rel="noopener noreferrer" class="tof-pill-accent">
-                    <span>View on Behance</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </a>
-                </div>
-              </div>
-              <div class="tof-h-visual">
-                <div class="tof-h-parallax-media">
-                  <video src="assets/animo-grid-zoom-strip-1440p.mp4" autoplay loop muted playsinline preload="auto" class="tof-h-video"></video>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 06: Finvera -->
-          <article class="tof-h-card">
-            <div class="tof-h-card-inner">
-              <div class="tof-h-info">
-                <div class="tof-h-meta-top">
-                  <span class="tof-h-index">[ 06 / 06 ]</span>
-                  <span class="tof-h-sector">FINTECH & COMPONENT TOKENS</span>
-                </div>
-                <h4 class="tof-h-title">Finvera Platform</h4>
-                <div class="tof-h-metric">
-                  <span class="tof-metric-badge"><i class="fa-solid fa-code"></i> Component Token Architecture</span>
-                  <span class="tof-metric-sub">Sub-second responsive trading layout</span>
-                </div>
-                <p class="tof-h-desc">
-                  Democratizing institutional wealth infrastructure. Architected a multi-theme design system with accessible token hierarchies and real-time portfolio allocation graphs on a responsive Next.js canvas.
-                </p>
-                <div class="tof-h-tags">
-                  <span>Fintech UX</span>
-                  <span>Token Hierarchies</span>
-                  <span>Responsive Web</span>
-                </div>
-                <div class="tof-h-cta">
-                  <a href="case-study-finvera.html" class="tof-pill-accent">
-                    <span>Read Case Study</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </a>
-                  <a href="https://finvera-zeta.vercel.app/" target="_blank" rel="noopener noreferrer" class="tof-pill-white">
-                    <span>Open Live App</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                  </a>
-                </div>
-              </div>
-              <div class="tof-h-visual">
-                <div class="tof-h-parallax-media">
-                  <div class="browser-header">
-                    <div class="browser-dot"></div>
-                    <div class="browser-dot"></div>
-                    <div class="browser-dot"></div>
-                    <span class="browser-url-bar">finvera-wealth.vercel.app</span>
-                  </div>
-                  <iframe src="https://finvera-zeta.vercel.app/" class="live-iframe" title="Finvera" loading="lazy"></iframe>
-                </div>
-              </div>
+          <!-- Project 04: Ventura Ecosystem -->
+          <article class="ed-work-card">
+            <a href="case-study-ventura.html" class="ed-work-media" aria-label="Read Ventura Ecosystem case study">
+              <img src="assets/project 3.webp" alt="Ventura Ecosystem Investor Pitch Deck" loading="lazy" decoding="async">
+            </a>
+            <div class="ed-work-meta">VENTURE STRATEGY · <span class="ed-work-metric">$2M SEED UNLOCKED</span></div>
+            <h3 class="ed-work-title">Ventura Ecosystem</h3>
+            <p class="ed-work-desc">Institutional brand identity and 18-slide investor deck that closed oversubscribed in 6 weeks.</p>
+            <div class="ed-work-actions">
+              <a href="case-study-ventura.html" class="ed-action-link">
+                <span>Read Case Study</span>
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg>
+              </a>
             </div>
           </article>
 
         </div>
-      </div>
-    </section>
-    
-    <!-- ═══ 4. CAPABILITIES (Off-White #f8f8f7) ═══ -->
-    <section class="tof-capabilities-section" id="capabilities">
-      <div class="tof-container">
-        <div class="tof-cap-header">
-          <span class="tof-tag">PRACTICE AREAS</span>
-          <h3 class="tof-cap-headline">Three integrated disciplines. One cohesive product vision.</h3>
-        </div>
 
-        <div class="tof-cap-list">
-          <a href="#projects" class="tof-cap-row">
-            <div class="tof-cap-row-content">
-              <span class="tof-cap-name">Product & Interface Design</span>
-              <span class="tof-cap-sub">Translating user psychology into frictionless flows, component systems, and polished interaction states.</span>
+        <!-- Compact More Work Archive Strip -->
+        <div class="ed-archive-wrap">
+          <span class="ed-archive-label">MORE SELECTED WORK</span>
+          <div class="ed-archive-list">
+            <div class="ed-archive-row">
+              <div class="ed-archive-left">
+                <span class="ed-archive-num">05</span>
+                <h4 class="ed-archive-title">Pulse Analytics</h4>
+                <span class="ed-archive-cat">Enterprise Telemetry · Coca-Cola Nigeria Command Center</span>
+              </div>
+              <div class="ed-archive-actions">
+                <a href="case-study-pulse.html" class="ed-action-link">
+                  <span>Case Study</span>
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg>
+                </a>
+                <a href="https://cocacola-beta-seven.vercel.app/" target="_blank" rel="noopener noreferrer" class="ed-action-link ed-action-link--muted">
+                  <span>Live Demo</span>
+                  <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+                </a>
+              </div>
             </div>
-            <div class="tof-cap-arrow">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </div>
-          </a>
 
-          <a href="#projects" class="tof-cap-row">
-            <div class="tof-cap-row-content">
-              <span class="tof-cap-name">Quantitative & Behavioral UX</span>
-              <span class="tof-cap-sub">Grounded in economics and telemetry to eliminate churn, optimize funnels, and validate with real data.</span>
+            <div class="ed-archive-row">
+              <div class="ed-archive-left">
+                <span class="ed-archive-num">06</span>
+                <h4 class="ed-archive-title">Animo Brand System</h4>
+                <span class="ed-archive-cat">1440p Kinetic Motion &amp; Swiss Typographic Grid</span>
+              </div>
+              <div class="ed-archive-actions">
+                <a href="https://www.behance.net/gbayesolavictor" target="_blank" rel="noopener noreferrer" class="ed-action-link ed-action-link--muted">
+                  <span>View on Behance</span>
+                  <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+                </a>
+              </div>
             </div>
-            <div class="tof-cap-arrow">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </div>
-          </a>
-
-          <a href="#projects" class="tof-cap-row">
-            <div class="tof-cap-row-content">
-              <span class="tof-cap-name">Venture & Brand Systems</span>
-              <span class="tof-cap-sub">Crafting investor decks, launch narratives, and distinctive visual identities that founders use to raise and scale.</span>
-            </div>
-            <div class="tof-cap-arrow">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-        <!-- ═══ 5. FAQ (Slit-Type Signature Architecture) ═══ -->
-    <section class="stf" id="mechanics" data-theme="dark" data-intro="pending" aria-labelledby="stf-main-h">
-      <div class="stf-wrap">
-        <h2 class="stf-title" id="stf-main-h" aria-label="HOW WE BUILD" data-slit="true">
-          <span class="stf-line" aria-hidden="true">
-            <span class="stf-word"><span class="stf-ch" style="--i:0">H</span><span class="stf-ch" style="--i:1">O</span><span class="stf-ch" style="--i:2">W</span></span>
-            <span class="stf-word"><span class="stf-ch" style="--i:3">W</span><span class="stf-ch" style="--i:4">E</span></span>
-          </span>
-          <span class="stf-line" aria-hidden="true">
-            <span class="stf-word"><span class="stf-ch" style="--i:5">B</span><span class="stf-ch" style="--i:6">U</span><span class="stf-ch" style="--i:7">I</span><span class="stf-ch" style="--i:8">L</span><span class="stf-ch" style="--i:9">D</span></span>
-          </span>
-        </h2>
-
-        <div class="stf-meta">
-          <p class="stf-intro">Clear operating parameters for high-velocity venture teams. Quantitative UX design, tight milestone sprints, and pixel-perfect production code.</p>
-          <div class="stf-search" role="search">
-            <label for="stf-q">Search the answers</label>
-            <div class="stf-field">
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="1.6"></circle>
-                <path d="m13 13 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
-              </svg>
-              <input id="stf-q" type="search" autocomplete="off" spellcheck="false" placeholder="Try “economics”">
-              <button type="button" class="stf-clear" style="display: none;">Clear</button>
-            </div>
-            <div class="stf-count" aria-live="polite"></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 3. MERGED POSITIONING & DISCIPLINES ═══ -->
+    <section class="ed-practice-section" id="capabilities">
+      <div class="tof-container ed-practice-grid">
+        <div class="ed-practice-sticky">
+          <span class="tof-tag">PRACTICE &amp; APPROACH</span>
+          <h2 class="ed-practice-heading">Turning complex systems into products with <span class="tof-serif-italic">clarity</span> and craft.</h2>
+          <p class="ed-practice-bio">
+            I bridge quantitative economics with high-fidelity interaction design — partnering with ambitious founders to build consumer interfaces, design systems, and venture decks that earn market authority.
+          </p>
+          <a href="about.html" class="tof-pill-dark">
+            <span>About Me &amp; Credentials</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </a>
+        </div>
+
+        <div class="ed-discipline-list">
+          <div class="ed-discipline-item">
+            <span class="ed-discipline-num">01</span>
+            <div>
+              <h3 class="ed-discipline-title">Product &amp; Interface Design</h3>
+              <p class="ed-discipline-desc">Translating user psychology into frictionless flows, scalable Figma component systems, and polished interaction states ready for engineering handoff.</p>
+            </div>
+          </div>
+
+          <div class="ed-discipline-item">
+            <span class="ed-discipline-num">02</span>
+            <div>
+              <h3 class="ed-discipline-title">Quantitative &amp; Behavioral UX</h3>
+              <p class="ed-discipline-desc">Grounded in economics and telemetry to reduce cognitive load, diagnose funnel drop-off, and validate design choices against real business metrics.</p>
+            </div>
+          </div>
+
+          <div class="ed-discipline-item">
+            <span class="ed-discipline-num">03</span>
+            <div>
+              <h3 class="ed-discipline-title">Venture &amp; Brand Systems</h3>
+              <p class="ed-discipline-desc">Crafting investor decks, launch narratives, and distinctive visual identities that founders use to close seed rounds and command category trust.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 4. SLIM FAQ (Unified Obsidian + Tangerine) ═══ -->
+    <section class="stf stf--unified" id="mechanics" data-theme="dark" data-intro="pending" aria-labelledby="stf-main-h">
+      <div class="stf-wrap">
+        <div class="ed-faq-header">
+          <span class="tof-tag">FAQ</span>
+          <h2 class="stf-title" id="stf-main-h" aria-label="HOW WE BUILD" data-slit="true">
+            <span class="stf-line" aria-hidden="true">
+              <span class="stf-word"><span class="stf-ch" style="--i:0">H</span><span class="stf-ch" style="--i:1">O</span><span class="stf-ch" style="--i:2">W</span></span>
+              <span class="stf-word"><span class="stf-ch" style="--i:3">W</span><span class="stf-ch" style="--i:4">E</span></span>
+              <span class="stf-word"><span class="stf-ch" style="--i:5">B</span><span class="stf-ch" style="--i:6">U</span><span class="stf-ch" style="--i:7">I</span><span class="stf-ch" style="--i:8">L</span><span class="stf-ch" style="--i:9">D</span></span>
+            </span>
+          </h2>
+          <p class="stf-intro ed-faq-lead">How engagements run — scope, velocity, and engineering handoff.</p>
         </div>
 
         <ul class="stf-list" aria-label="Questions">
@@ -763,7 +595,6 @@
                 <span class="stf-row" aria-hidden="true">
                   <span class="stf-label">
                     <span class="stf-q-text">How does your economics background shape your design work?</span>
-                    <span class="stf-snippet" style="display: none;"></span>
                   </span>
                   <span class="stf-cell" aria-hidden="true">
                     <svg class="stf-plus" viewBox="0 0 32 32" fill="none"><path d="M16 1v30M1 16h30" stroke="currentColor" stroke-width="2"></path></svg>
@@ -772,7 +603,6 @@
                 <span class="stf-row stf-row--inv" aria-hidden="true">
                   <span class="stf-label">
                     <span class="stf-q-text">How does your economics background shape your design work?</span>
-                    <span class="stf-snippet" style="display: none;"></span>
                   </span>
                   <span class="stf-cell" aria-hidden="true">
                     <svg class="stf-plus" viewBox="0 0 32 32" fill="none"><path d="M16 1v30M1 16h30" stroke="currentColor" stroke-width="2"></path></svg>
@@ -783,9 +613,6 @@
             <div class="stf-panel" id="stf-panel-0" role="region" aria-labelledby="stf-btn-0">
               <div class="stf-panel-in">
                 <div class="stf-answer">
-                  <div class="stf-tools">
-                    <button type="button" class="stf-copy" data-id="faq-economics">Copy link</button>
-                  </div>
                   <div class="stf-text">
                     <p>Most design starts and ends with surface aesthetics. Because of my background in quantitative economics, every layout decision, button placement, and onboarding sequence is evaluated through cognitive load, friction points, and conversion metrics. You get products that look world-class and deliver measurable business outcomes.</p>
                   </div>
@@ -802,7 +629,6 @@
                 <span class="stf-row" aria-hidden="true">
                   <span class="stf-label">
                     <span class="stf-q-text">What stages of companies do you typically partner with?</span>
-                    <span class="stf-snippet" style="display: none;"></span>
                   </span>
                   <span class="stf-cell" aria-hidden="true">
                     <svg class="stf-plus" viewBox="0 0 32 32" fill="none"><path d="M16 1v30M1 16h30" stroke="currentColor" stroke-width="2"></path></svg>
@@ -811,7 +637,6 @@
                 <span class="stf-row stf-row--inv" aria-hidden="true">
                   <span class="stf-label">
                     <span class="stf-q-text">What stages of companies do you typically partner with?</span>
-                    <span class="stf-snippet" style="display: none;"></span>
                   </span>
                   <span class="stf-cell" aria-hidden="true">
                     <svg class="stf-plus" viewBox="0 0 32 32" fill="none"><path d="M16 1v30M1 16h30" stroke="currentColor" stroke-width="2"></path></svg>
@@ -822,9 +647,6 @@
             <div class="stf-panel" id="stf-panel-1" role="region" aria-labelledby="stf-btn-1">
               <div class="stf-panel-in">
                 <div class="stf-answer">
-                  <div class="stf-tools">
-                    <button type="button" class="stf-copy" data-id="faq-stages">Copy link</button>
-                  </div>
                   <div class="stf-text">
                     <p>I partner primarily with early-stage to Series-A founders who need an MVP designed from scratch, a venture-winning pitch deck, or a comprehensive redesign to scale. I also consult for growth teams looking to overhaul complex internal tools or dashboards.</p>
                   </div>
@@ -841,7 +663,6 @@
                 <span class="stf-row" aria-hidden="true">
                   <span class="stf-label">
                     <span class="stf-q-text">How fast can we go from concept to a shipped deliverable?</span>
-                    <span class="stf-snippet" style="display: none;"></span>
                   </span>
                   <span class="stf-cell" aria-hidden="true">
                     <svg class="stf-plus" viewBox="0 0 32 32" fill="none"><path d="M16 1v30M1 16h30" stroke="currentColor" stroke-width="2"></path></svg>
@@ -850,7 +671,6 @@
                 <span class="stf-row stf-row--inv" aria-hidden="true">
                   <span class="stf-label">
                     <span class="stf-q-text">How fast can we go from concept to a shipped deliverable?</span>
-                    <span class="stf-snippet" style="display: none;"></span>
                   </span>
                   <span class="stf-cell" aria-hidden="true">
                     <svg class="stf-plus" viewBox="0 0 32 32" fill="none"><path d="M16 1v30M1 16h30" stroke="currentColor" stroke-width="2"></path></svg>
@@ -861,9 +681,6 @@
             <div class="stf-panel" id="stf-panel-2" role="region" aria-labelledby="stf-btn-2">
               <div class="stf-panel-in">
                 <div class="stf-answer">
-                  <div class="stf-tools">
-                    <button type="button" class="stf-copy" data-id="faq-velocity">Copy link</button>
-                  </div>
                   <div class="stf-text">
                     <p>Sprint cycles typically run between 3 to 6 weeks depending on product scope. We establish clear milestone deliverables from week one, working in tight weekly syncs with interactive Figma prototypes and production-ready handoffs.</p>
                   </div>
@@ -880,7 +697,6 @@
                 <span class="stf-row" aria-hidden="true">
                   <span class="stf-label">
                     <span class="stf-q-text">Do you write production frontend code or deliver design files only?</span>
-                    <span class="stf-snippet" style="display: none;"></span>
                   </span>
                   <span class="stf-cell" aria-hidden="true">
                     <svg class="stf-plus" viewBox="0 0 32 32" fill="none"><path d="M16 1v30M1 16h30" stroke="currentColor" stroke-width="2"></path></svg>
@@ -889,7 +705,6 @@
                 <span class="stf-row stf-row--inv" aria-hidden="true">
                   <span class="stf-label">
                     <span class="stf-q-text">Do you write production frontend code or deliver design files only?</span>
-                    <span class="stf-snippet" style="display: none;"></span>
                   </span>
                   <span class="stf-cell" aria-hidden="true">
                     <svg class="stf-plus" viewBox="0 0 32 32" fill="none"><path d="M16 1v30M1 16h30" stroke="currentColor" stroke-width="2"></path></svg>
@@ -900,9 +715,6 @@
             <div class="stf-panel" id="stf-panel-3" role="region" aria-labelledby="stf-btn-3">
               <div class="stf-panel-in">
                 <div class="stf-answer">
-                  <div class="stf-tools">
-                    <button type="button" class="stf-copy" data-id="faq-engineering">Copy link</button>
-                  </div>
                   <div class="stf-text">
                     <p>Both. I work in Figma and Framer for rapid iteration and design systems, and can build or collaborate directly with your engineering team in React, Next.js, Tailwind, and Webflow to ensure the shipped product matches the pixel-perfect design.</p>
                   </div>
@@ -919,7 +731,6 @@
                 <span class="stf-row" aria-hidden="true">
                   <span class="stf-label">
                     <span class="stf-q-text">What is your engagement and pricing model?</span>
-                    <span class="stf-snippet" style="display: none;"></span>
                   </span>
                   <span class="stf-cell" aria-hidden="true">
                     <svg class="stf-plus" viewBox="0 0 32 32" fill="none"><path d="M16 1v30M1 16h30" stroke="currentColor" stroke-width="2"></path></svg>
@@ -928,7 +739,6 @@
                 <span class="stf-row stf-row--inv" aria-hidden="true">
                   <span class="stf-label">
                     <span class="stf-q-text">What is your engagement and pricing model?</span>
-                    <span class="stf-snippet" style="display: none;"></span>
                   </span>
                   <span class="stf-cell" aria-hidden="true">
                     <svg class="stf-plus" viewBox="0 0 32 32" fill="none"><path d="M16 1v30M1 16h30" stroke="currentColor" stroke-width="2"></path></svg>
@@ -939,9 +749,6 @@
             <div class="stf-panel" id="stf-panel-4" role="region" aria-labelledby="stf-btn-4">
               <div class="stf-panel-in">
                 <div class="stf-answer">
-                  <div class="stf-tools">
-                    <button type="button" class="stf-copy" data-id="faq-pricing">Copy link</button>
-                  </div>
                   <div class="stf-text">
                     <p>I operate on structured fixed-fee project scopes or monthly dedicated sprint retainers. No ambiguous hourly billing—every deliverable, timeline, and outcome is clearly defined upfront.</p>
                   </div>
@@ -950,30 +757,11 @@
             </div>
           </li>
         </ul>
-
-        <div class="stf-empty" role="status" style="display: none;">
-          <p>Nothing here matches “<span class="stf-empty-query"></span>”.</p>
-          <button type="button" class="stf-copy stf-reset">Show every question</button>
-        </div>
-
-        <div class="stf-contact">
-          <p>Still have a question?</p>
-          <a class="stf-cta" href="#contact">
-            <span>
-              Start a conversation
-              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            </span>
-            <span aria-hidden="true">
-              Start a conversation
-              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            </span>
-          </a>
-        </div>
       </div>
     </section>
 
-    <!-- ═══ 6. CONTACT & MONUMENTAL FOOTER (Dark #09090b) ═══ -->
-    <section class="tof-contact-section" id="contact">
+    <!-- ═══ 5. CONTACT & MINIMAL FOOTER (Obsidian #09090b) ═══ -->
+    <section class="tof-contact-section ed-contact-section" id="contact">
       <div class="tof-container tof-contact-layout">
         <div class="tof-contact-pitch">
           <span class="tof-tag">START A CONVERSATION</span>
@@ -1014,44 +802,20 @@
         </div>
       </div>
 
-      <!-- Monumental Footer -->
-      <footer class="tof-monumental-footer">
-        <div class="tof-container">
-          <div class="tof-monumental-titles">
-            <a href="#projects">PRODUCT DESIGN</a>
-            <a href="#projects">VENTURE STRATEGY</a>
-            <a href="#projects">BEHAVIORAL UX</a>
-          </div>
-
-          <div class="tof-footer-nav-pills">
-            <a href="#contact" class="tof-pill-white">Start a Project</a>
-            <a href="#projects" class="tof-footer-link">Selected Work</a>
-            <a href="about.html" class="tof-footer-link">About Me</a>
-            <a href="#capabilities" class="tof-footer-link">Disciplines</a>
-            <a href="#mechanics" class="tof-footer-link">Process & FAQ</a>
-          </div>
-
-          <div class="tof-footer-bottom-row">
-            <div class="tof-footer-newsletter">
-              <span class="tof-tag">DISPATCH & ESSAYS</span>
-              <div class="tof-nl-wrap">
-                <input type="email" placeholder="Your work email">
-                <button type="button"><i class="fa-solid fa-arrow-right"></i></button>
-              </div>
-            </div>
-            <div class="tof-footer-socials">
-              <a href="https://www.behance.net/gbayesolavictor" target="_blank" rel="noopener noreferrer">Behance</a>
-              <a href="https://linkedin.com/in/victorgbayesola" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
-          </div>
-
-          <div class="tof-footer-copy-line">
-            <span>© 2026 VICTOR GBAYESOLA. Designed with rigor, built with craft.</span>
-            <div class="tof-copy-links">
-              <a href="#">Privacy Policy</a>
-              <a href="#">Terms of Service</a>
-            </div>
+      <!-- Single Minimal Footer Bar -->
+      <footer class="ed-footer-bar">
+        <div class="tof-container ed-footer-inner">
+          <span class="ed-footer-copy">© 2026 Victor Gbayesola</span>
+          <nav class="ed-footer-nav" aria-label="Footer navigation">
+            <a href="#projects">Selected Work</a>
+            <a href="#capabilities">Approach</a>
+            <a href="#mechanics">FAQ</a>
+            <a href="about.html">About</a>
+          </nav>
+          <div class="ed-footer-socials">
+            <a href="https://www.behance.net/gbayesolavictor" target="_blank" rel="noopener noreferrer">Behance</a>
+            <a href="https://linkedin.com/in/victorgbayesola" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </footer>
@@ -1103,7 +867,7 @@
   <!-- tsParticles Slim Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@3.3.0/tsparticles.slim.bundle.min.js"></script>
   <!-- Scripts -->
-  <script src="app.js?v=23"></script>
+  <script src="app.js?v=24"></script>
   <script src="coverflow.js"></script>
 </body>
 </html>

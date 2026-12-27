@@ -2092,7 +2092,7 @@ function initTofHorizontalParallax() {
   const section = document.querySelector('.tof-horizontal-parallax-section');
   const track = document.getElementById('tof-h-track');
   if (!section || !track) {
-    console.warn('Horizontal parallax elements not found');
+    // Silent no-op when horizontal rail is not present on the page
     return;
   }
 
