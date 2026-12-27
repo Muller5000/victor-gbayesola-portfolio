@@ -2955,7 +2955,6 @@ function initDitherCinematicHero() {
   const header = document.querySelector('.tof-header');
   const mainCard = document.getElementById('dh-main-card');
   const mockupEl = document.getElementById('dh-iphone-mockup');
-  const waveContent = trackEl.querySelector('.dh-wave--docked .dh-wave-content');
 
   // Helper to toggle dark glass header state cleanly
   const setHeaderDark = (isDark) => {
@@ -3022,51 +3021,15 @@ function initDitherCinematicHero() {
   };
   window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
-  // 2. Responsive Card Geometry Calculators (16:9 Animo Reel)
-  const cardAspectRatio = 16 / 9;
-
+  // 2. Responsive Card Geometry Calculator
   const getCollapsedCardMetrics = () => {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const mobile = vw < 768;
-    const maxW = vw * (mobile ? 0.92 : 0.8);
-    const maxH = vh * (mobile ? 0.72 : 0.78);
-    const width = Math.min(maxW, maxH * cardAspectRatio);
-    const height = width / cardAspectRatio;
     return {
-      width: Math.round(width),
-      height: Math.round(height),
-      borderRadius: mobile ? 20 : 32
-    };
-  };
-
-  const getDockedCardMetrics = () => {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const mobile = vw < 768;
-    const stickyEl = trackEl.querySelector('.dh-sticky');
-    const measuredBottom = (waveContent && stickyEl)
-      ? Math.ceil(waveContent.getBoundingClientRect().bottom - stickyEl.getBoundingClientRect().top)
-      : 0;
-    const fallbackReserve = mobile
-      ? Math.min(Math.max(vh * 0.44, 300), vh * 0.52)
-      : Math.min(Math.max(vh * 0.42, 310), 390);
-    const topReserve = Math.max(fallbackReserve, measuredBottom + (mobile ? 22 : 28));
-    const bottomMargin = mobile ? 24 : 34;
-    const availH = Math.max(150, vh - topReserve - bottomMargin);
-    const maxW = mobile ? vw * 0.92 : Math.min(vw * 0.76, 920);
-    const width = Math.min(maxW, availH * cardAspectRatio);
-    const height = width / cardAspectRatio;
-    const remainingCenterY = topReserve + availH / 2;
-    const topAnchoredCenterY = topReserve + height / 2 + 8;
-    const targetCenterY = mobile
-      ? Math.min(remainingCenterY, topAnchoredCenterY)
-      : remainingCenterY;
-    return {
-      width: Math.round(width),
-      height: Math.round(height),
-      y: Math.round(targetCenterY - vh / 2),
-      borderRadius: mobile ? 16 : 24
+      width: Math.round(vw * (mobile ? 0.92 : 0.85)),
+      height: Math.round(vh * (mobile ? 0.86 : 0.85)),
+      borderRadius: mobile ? 28 : 40
     };
   };
 
@@ -3086,7 +3049,6 @@ function initDitherCinematicHero() {
       borderRadius: `${initialCard.borderRadius}px`,
       autoAlpha: 1
     });
-    gsap.set('.dh-card-cover-overlay', { autoAlpha: 1, scale: 1 });
     gsap.set(['.dh-card-left-text', '.dh-card-right-text', '.dh-mockup-scroll-wrapper', '.dh-floating-badge', '.dh-phone-widget'], { autoAlpha: 0 });
     gsap.set('.dh-cta-wrapper', { autoAlpha: 0, scale: 0.84, filter: 'blur(26px)' });
 
@@ -3114,30 +3076,35 @@ function initDitherCinematicHero() {
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           setHeaderDark(self.progress > 0.14 && self.progress < 0.995);
+          if (self.progress > 0.04) {
+            const cue = trackEl.querySelector('.dh-scroll-cue');
+            if (cue) cue.style.display = 'none';
+          } else {
+            const cue = trackEl.querySelector('.dh-scroll-cue');
+            if (cue) cue.style.display = '';
+          }
         },
         onLeave: () => setHeaderDark(false),
         onLeaveBack: () => setHeaderDark(false)
       }
     });
 
-    // ACT 1 -> ACT 2: Blur out typography, rise & expand Animo depth card
+    // ACT 1 -> ACT 2: Blur out typography, go straight into Obsidian card + 3D QuickBite iPhone
     scrollTl
-      .to(['.dh-hero-text-wrapper', '.dh-bg-grid'], { scale: 1.14, filter: 'blur(18px)', opacity: 0.18, ease: 'power2.inOut', duration: 2 }, 0)
-      .to('.dh-scroll-cue', { autoAlpha: 0, y: 12, ease: 'power2.out', duration: 0.6 }, 0)
-      .to('.dh-main-card', { y: 0, ease: 'power3.inOut', duration: 2 }, 0)
-      .to({}, { duration: 0.45 })
-      .to('.dh-main-card', { width: '100%', height: '100%', borderRadius: '0px', ease: 'power3.inOut', duration: 1.5 }, 'expand')
-      .to('.dh-card-cover-overlay', { autoAlpha: 0, scale: 1.05, ease: 'power2.inOut', duration: 1.05 }, 'expand')
+      .to(['.dh-hero-text-wrapper', '.dh-bg-grid'], { scale: 1.14, filter: 'blur(18px)', opacity: 0.18, ease: 'power2.inOut', duration: 1.6 }, 0)
+      .to('.dh-scroll-cue', { autoAlpha: 0, y: 12, ease: 'power2.out', duration: 0.5 }, 0)
+      .to('.dh-main-card', { y: 0, ease: 'power3.inOut', duration: 1.6 }, 0)
+      .to('.dh-main-card', { width: '100%', height: '100%', borderRadius: '0px', ease: 'power3.inOut', duration: 1.3 }, 0.7)
 
       // ACT 2: 3D iPhone QuickBite showcase + counter + floating badges
       .fromTo('.dh-mockup-scroll-wrapper',
         { y: 260, z: -420, rotationX: 42, rotationY: -24, autoAlpha: 0, scale: 0.65 },
-        { y: 0, z: 0, rotationX: 0, rotationY: 0, autoAlpha: 1, scale: 1, ease: 'expo.out', duration: 2.3 },
-        '-=0.7'
+        { y: 0, z: 0, rotationX: 0, rotationY: 0, autoAlpha: 1, scale: 1, ease: 'expo.out', duration: 2.1 },
+        '-=0.9'
       )
       .fromTo('.dh-phone-widget',
         { y: 34, autoAlpha: 0, scale: 0.96 },
-        { y: 0, autoAlpha: 1, scale: 1, stagger: 0.14, ease: 'back.out(1.2)', duration: 1.3 },
+        { y: 0, autoAlpha: 1, scale: 1, stagger: 0.12, ease: 'back.out(1.2)', duration: 1.2 },
         '-=1.4'
       )
       .to(metricObj, {
@@ -3150,36 +3117,36 @@ function initDitherCinematicHero() {
       }, '-=1.6')
       .fromTo('.dh-floating-badge',
         { y: 80, autoAlpha: 0, scale: 0.75, rotationZ: -8 },
-        { y: 0, autoAlpha: 1, scale: 1, rotationZ: 0, ease: 'back.out(1.4)', duration: 1.4, stagger: 0.18 },
+        { y: 0, autoAlpha: 1, scale: 1, rotationZ: 0, ease: 'back.out(1.4)', duration: 1.3, stagger: 0.16 },
         '-=1.8'
       )
-      .fromTo('.dh-card-left-text', { x: -48, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: 'power4.out', duration: 1.4 }, '-=1.4')
-      .fromTo('.dh-card-right-text', { x: 48, autoAlpha: 0, scale: 0.84 }, { x: 0, autoAlpha: 1, scale: 1, ease: 'expo.out', duration: 1.4 }, '<')
-      .to({}, { duration: 2.0 })
+      .fromTo('.dh-card-left-text', { x: -48, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: 'power4.out', duration: 1.3 }, '-=1.4')
+      .fromTo('.dh-card-right-text', { x: 48, autoAlpha: 0, scale: 0.84 }, { x: 0, autoAlpha: 1, scale: 1, ease: 'expo.out', duration: 1.3 }, '<')
+      .to({}, { duration: 1.8 })
 
-      // ACT 2 -> ACT 3: Swap to Kinetic Tangerine Dither Wave + dock Animo card
+      // ACT 2 -> ACT 3: Glide card cleanly off top into centered Dither Wave CTA
       .set('.dh-hero-text-wrapper', { autoAlpha: 0 })
       .set('.dh-cta-wrapper', { autoAlpha: 1 })
-      .to({}, { duration: 0.4 })
+      .to({}, { duration: 0.3 })
 
       // Separate .dh-floating-badge from Z-axis outro (prevents backdrop-filter render glitch)
       .to(['.dh-mockup-scroll-wrapper', '.dh-card-left-text', '.dh-card-right-text'], {
-        scale: 0.9, y: -36, z: -180, autoAlpha: 0, ease: 'power3.in', duration: 1.15, stagger: 0.05
+        scale: 0.9, y: -36, z: -180, autoAlpha: 0, ease: 'power3.in', duration: 1.05, stagger: 0.05
       }, 'outro')
       .to('.dh-floating-badge', {
-        scale: 0.9, y: -36, autoAlpha: 0, ease: 'power3.in', duration: 1.15, stagger: 0.05
+        scale: 0.9, y: -36, autoAlpha: 0, ease: 'power3.in', duration: 1.05, stagger: 0.05
       }, 'outro')
 
       .to('.dh-main-card', {
-        width: () => getDockedCardMetrics().width,
-        height: () => getDockedCardMetrics().height,
-        y: () => getDockedCardMetrics().y,
-        borderRadius: () => `${getDockedCardMetrics().borderRadius}px`,
-        ease: 'expo.inOut',
-        duration: 1.7
+        width: () => getCollapsedCardMetrics().width,
+        height: () => getCollapsedCardMetrics().height,
+        y: () => -window.innerHeight - 260,
+        autoAlpha: 0,
+        borderRadius: () => `${getCollapsedCardMetrics().borderRadius}px`,
+        ease: 'power3.inOut',
+        duration: 1.5
       }, 'pullback')
-      .to('.dh-card-cover-overlay', { autoAlpha: 1, scale: 1, ease: 'power2.inOut', duration: 1.2 }, 'pullback+=0.2')
-      .to('.dh-cta-wrapper', { scale: 1, filter: 'blur(0px)', ease: 'expo.inOut', duration: 1.7 }, 'pullback')
+      .to('.dh-cta-wrapper', { scale: 1, filter: 'blur(0px)', ease: 'expo.inOut', duration: 1.5 }, 'pullback')
       .to({}, { duration: 0.7 });
   }, trackEl);
 
