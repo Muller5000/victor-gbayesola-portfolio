@@ -3131,12 +3131,12 @@ function initDitherCinematicHero() {
 
     // ACT 1 -> ACT 2: Kinetic headline split straight into full-bleed Obsidian + QuickBite 3D iPhone
     scrollTl
-      .to('.dh-eyebrow', { y: -28, autoAlpha: 0, ease: 'power2.inOut', duration: 0.9 }, 0)
-      .to('.dh-text-track', { x: -64, y: -22, autoAlpha: 0, ease: 'power2.inOut', duration: 1.15 }, 0)
-      .to('.dh-text-days', { x: 64, y: 18, autoAlpha: 0, ease: 'power2.inOut', duration: 1.15 }, 0)
-      .to('.dh-hero-text-wrapper', { autoAlpha: 0, ease: 'power2.inOut', duration: 1.15 }, 0.05)
+      .fromTo('.dh-eyebrow', { y: 0, autoAlpha: 1 }, { y: -28, autoAlpha: 0, ease: 'power2.inOut', duration: 0.9, immediateRender: false }, 0)
+      .fromTo('.dh-text-track', { x: 0, y: 0, autoAlpha: 1 }, { x: -64, y: -22, autoAlpha: 0, ease: 'power2.inOut', duration: 1.15, immediateRender: false }, 0)
+      .fromTo('.dh-text-days', { x: 0, y: 0, autoAlpha: 1 }, { x: 64, y: 18, autoAlpha: 0, ease: 'power2.inOut', duration: 1.15, immediateRender: false }, 0)
+      .fromTo('.dh-hero-text-wrapper', { autoAlpha: 1 }, { autoAlpha: 0, ease: 'power2.inOut', duration: 1.15, immediateRender: false }, 0.05)
       .to('.dh-bg-grid', { autoAlpha: 0, ease: 'power2.inOut', duration: 1.0 }, 0)
-      .to('.dh-scroll-cue', { autoAlpha: 0, y: 12, ease: 'power2.out', duration: 0.4 }, 0)
+      .fromTo('.dh-scroll-cue', { y: 0, autoAlpha: 1 }, { autoAlpha: 0, y: 12, ease: 'power2.out', duration: 0.4, immediateRender: false }, 0)
       .set('.dh-main-card', { pointerEvents: 'auto' }, 0.2)
       .to('.dh-main-card', { autoAlpha: 1, ease: 'power2.inOut', duration: 1.1 }, 0.2)
       .fromTo('.dh-mockup-scroll-wrapper',
