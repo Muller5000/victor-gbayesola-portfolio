@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Pricing &amp; Custom Scope Builder — Victor Gbayesola</title>
+  <meta name="description" content="Transparent product design, UX sprint, retainer, and venture deck pricing. Build a custom project scope and request a tailored proposal in USD or NGN.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Pricing &amp; Custom Scope Builder — Victor Gbayesola">
+  <meta property="og:description" content="Select fixed-scope sprints, monthly retainers, or modular deliverables with live USD/NGN estimates and timelines.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://designeunoch.com.ng/pricing.html">
+  <meta property="og:image" content="https://designeunoch.com.ng/assets/profile.webp">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://designeunoch.com.ng/pricing.html" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=37">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
+</head>
+<body class="portfolio-body pricing-page">
+
+  <div class="cursor-follower" id="cursor-follower"><span class="cursor-text"></span></div>
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <!-- ═══ MINIMALIST HEADER ═══ -->
+  <header class="tof-header">
+    <div class="tof-header-container">
+      <a href="index.html" class="tof-brand-logo select-none">
+        <span class="tof-logo-text">VICTOR G.</span>
+      </a>
+      <div class="tof-header-actions">
+        <a href="index.html#projects" class="tof-header-link">Selected Work</a>
+        <a href="pricing.html" class="tof-header-link is-active" aria-current="page">Pricing</a>
+        <a href="about.html" class="tof-pill-dark tof-header-pill">
+          <span>About Me</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </a>
+        <button class="tof-menu-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+          <span class="tof-toggle-bar bar-1"></span>
+          <span class="tof-toggle-bar bar-2"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="tof-nav-overlay" id="tof-nav-overlay">
+    <div class="tof-nav-links">
+      <a href="index.html" class="tof-nav-item">Home</a>
+      <a href="index.html#projects" class="tof-nav-item">Selected Work</a>
+      <a href="pricing.html" class="tof-nav-item" style="color: var(--color-accent);">Pricing</a>
+      <a href="about.html" class="tof-nav-item">About Me</a>
+      <a href="index.html#contact" class="tof-nav-item">Start a Project</a>
+    </div>
+  </div>
+
+  <main class="tof-main-content">
+
+    <!-- ═══ 1. PRICING HERO & CONTROLS ═══ -->
+    <section class="pr-hero">
+      <div class="tof-container">
+        <span class="tof-tag">TRANSPARENT ENGAGEMENTS · FIXED-SCOPE &amp; RETAINERS</span>
+        <h1 class="pr-title">Transparent pricing, built around <span class="tof-serif-italic">outcomes.</span></h1>
+        <p class="pr-subtitle">
+          Select a product sprint, monthly partnership, or modular deliverables to compile your custom project brief, estimated timeline, and live quote — no hidden fees or guesswork.
+        </p>
+
+        <div class="pr-controls">
+          <div class="pr-filter-pills" role="tablist" aria-label="Filter engagement types">
+            <button type="button" class="pr-filter-btn is-active" data-filter="all">All</button>
+            <button type="button" class="pr-filter-btn" data-filter="sprints">Sprints</button>
+            <button type="button" class="pr-filter-btn" data-filter="retainers">Retainers</button>
+            <button type="button" class="pr-filter-btn" data-filter="modular">Modular</button>
+          </div>
+
+          <div class="pr-controls-right">
+            <div class="pr-search-wrap">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="9" r="6"></circle>
+                <path d="m14 14 4 4"></path>
+              </svg>
+              <input type="search" id="pr-search-input" placeholder="Search services..." autocomplete="off" aria-label="Search pricing services">
+              <button type="button" id="pr-search-clear" class="pr-search-clear" aria-label="Clear search" style="display: none;">&times;</button>
+            </div>
+
+            <div class="pr-currency-toggle" role="group" aria-label="Select currency">
+              <button type="button" class="pr-curr-btn is-active" data-currency="USD" aria-pressed="true">USD $</button>
+              <button type="button" class="pr-curr-btn" data-currency="NGN" aria-pressed="false">NGN ₦</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 2. SPLIT STUDIO LEDGER ═══ -->
+    <section class="pr-studio-section">
+      <div class="tof-container pr-studio-grid">
+
+        <!-- LEFT: Filterable Service Catalog -->
+        <div class="pr-catalog" id="pr-catalog"></div>
+
+        <!-- RIGHT: Sticky Obsidian Live Scope & Estimate Panel (Slide-Up Sheet on Mobile) -->
+        <aside class="pr-ledger-col" id="pr-ledger-col" aria-label="Custom Project Scope Estimate">
+          <div class="pr-ledger">
+            <!-- Print-only Header -->
+            <div class="pr-print-header">
+              <div>
+                <strong>VICTOR GBAYESOLA</strong>
+                <span>Product Design, Behavioral UX &amp; Venture Strategy</span>
+              </div>
+              <div class="pr-print-meta">
+                <span>Project Scope Estimate</span>
+                <span id="pr-print-date"></span>
+              </div>
+            </div>
+
+            <div class="pr-ledger-head">
+              <div>
+                <div class="pr-ledger-title-row">
+                  <h2 class="pr-ledger-title">Project Scope</h2>
+                  <span class="pr-ledger-count" id="pr-ledger-count">0 items</span>
+                </div>
+                <p class="pr-ledger-sub">Live estimate · Updates as you select</p>
+              </div>
+              <div class="pr-ledger-head-actions">
+                <button type="button" class="pr-clear-btn" id="pr-ledger-clear" style="display: none;">Clear</button>
+                <button type="button" class="pr-drawer-close" id="pr-drawer-close" aria-label="Close scope drawer">&times;</button>
+              </div>
+            </div>
+
+            <div class="pr-ledger-items" id="pr-ledger-items"></div>
+
+            <div class="pr-ledger-summary">
+              <div class="pr-summary-row">
+                <span>Estimated Timeline</span>
+                <strong id="pr-ledger-timeline">Select items</strong>
+              </div>
+              <div class="pr-summary-row pr-summary-row--total" id="pr-onetime-row">
+                <span>One-Time Estimate</span>
+                <strong id="pr-onetime-total">$0</strong>
+              </div>
+              <div class="pr-summary-row pr-summary-row--monthly" id="pr-monthly-row" style="display: none;">
+                <span>Monthly Retainer</span>
+                <strong id="pr-monthly-total">$0 / mo</strong>
+              </div>
+            </div>
+
+            <div class="pr-ledger-actions">
+              <button type="button" class="pr-cta-primary" id="pr-request-toggle" disabled>
+                <span>Send Scope Request</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg>
+              </button>
+
+              <form class="pr-quote-form" id="pr-quote-form" hidden>
+                <input type="text" id="pr-client-name" name="name" placeholder="Your name" required>
+                <input type="email" id="pr-client-email" name="email" placeholder="Work email" required>
+                <textarea id="pr-client-notes" name="notes" rows="2" placeholder="Target launch or project notes (optional)"></textarea>
+                <button type="submit" class="pr-cta-primary" id="pr-quote-submit">Submit Scope Request</button>
+              </form>
+
+              <div class="pr-quote-status" id="pr-quote-status" style="display: none;"></div>
+
+              <button type="button" class="pr-cta-secondary" id="pr-print-btn" disabled>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download PDF Quote</span>
+              </button>
+            </div>
+            <p class="pr-ledger-footnote">Estimates are indicative starting ranges. Final scope &amp; milestones are confirmed after a brief intro call.</p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- Minimal Footer Bar (matches index.html) -->
+    <footer class="ed-footer-bar pr-footer">
+      <div class="tof-container ed-footer-inner">
+        <span class="ed-footer-copy">© 2026 Victor Gbayesola</span>
+        <nav class="ed-footer-nav" aria-label="Footer navigation">
+          <a href="index.html#projects">Selected Work</a>
+          <a href="index.html#capabilities">Approach</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="about.html">About</a>
+        </nav>
+        <div class="ed-footer-socials">
+          <a href="https://www.behance.net/gbayesolavictor" target="_blank" rel="noopener noreferrer">Behance</a>
+          <a href="https://linkedin.com/in/victorgbayesola" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Mobile Sticky Bottom Bar + Backdrop -->
+  <div class="pr-drawer-backdrop" id="pr-drawer-backdrop"></div>
+  <div class="pr-mobile-bar" id="pr-mobile-bar">
+    <div class="pr-mobile-bar-info">
+      <span class="pr-mobile-count" id="pr-mobile-count">0 items</span>
+      <strong class="pr-mobile-total" id="pr-mobile-total">Build Scope</strong>
+    </div>
+    <button type="button" class="pr-mobile-bar-btn" id="pr-mobile-bar-toggle">
+      <span>View Scope</span>
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg>
+    </button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="app.js?v=26"></script>
+  <script src="pricing.js?v=1"></script>
+</body>
+</html>
