@@ -4,9 +4,9 @@
 
 :root {
   /* Google Fonts Typography Pairing */
-  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sub: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sub: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-main: var(--font-body);
 
   /* Smooth Custom Transitions */
@@ -5235,9 +5235,9 @@ html {
    ========================================================================== */
 
 :root {
-  --font-geist: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-mono: 'Space Mono', monospace, ui-monospace;
+  --font-geist: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Palette Tokens */
   --color-canvas: #ffffff;
@@ -5528,8 +5528,9 @@ body.about-page {
 .tof-serif-italic {
   font-family: var(--font-serif) !important;
   font-style: italic !important;
-  font-weight: 400 !important;
-  letter-spacing: -0.015em;
+  font-weight: 500 !important;
+  font-size: 1.12em;
+  letter-spacing: -0.01em;
   color: var(--color-accent);
 }
 
@@ -7347,23 +7348,23 @@ body.about-page {
   display: block;
   font-family: var(--font-geist);
   font-size: clamp(2.6rem, 7vw, 6.2rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  font-weight: 500;
+  letter-spacing: -0.038em;
   line-height: 1.04;
   color: #09090b;
   padding: 4px 16px;
   margin-bottom: 2px;
   text-shadow:
-    0 10px 30px rgba(9, 9, 11, 0.14),
-    0 2px 4px rgba(9, 9, 11, 0.08);
+    0 8px 24px rgba(9, 9, 11, 0.08),
+    0 1px 2px rgba(9, 9, 11, 0.05);
 }
 
 .dh-text-days {
   display: block;
   font-family: var(--font-geist);
   font-size: clamp(2.6rem, 7vw, 6.2rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
+  font-weight: 500;
+  letter-spacing: -0.038em;
   line-height: 1.06;
   padding: 6px 20px 14px;
   background: linear-gradient(180deg, #09090b 0%, #52525b 100%);
@@ -7379,9 +7380,9 @@ body.about-page {
 .dh-serif-accent {
   font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  font-size: 1.06em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-size: 1.12em;
   padding-right: 0.08em;
   background: linear-gradient(180deg, #ff6b1a 0%, #cc3d00 100%);
   -webkit-background-clip: text;
@@ -7525,7 +7526,7 @@ body.about-page {
 .dh-cta-heading {
   font-family: var(--font-geist);
   font-size: clamp(2.1rem, 5.2vw, 4.2rem);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1.06;
   max-width: 900px;
@@ -9275,9 +9276,9 @@ body.pricing-page {
 .pr-title {
   font-family: var(--font-geist);
   font-size: clamp(2.5rem, 6vw, 4.7rem);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.04;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   color: #09090b;
   max-width: 900px;
   margin: 0 0 18px;
