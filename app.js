@@ -28,6 +28,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initTofHorizontalParallax();
   initTofFaqAccordion();
   initTofHeaderScroll();
+  initEditorialWordHighlight();
+  initHorizontalWorkStrip();
+  initMinimalFaqAccordion();
   initAnimatedTestimonials(); // Interactive client reviews slider
   initNichesHoverSlider(); // Redesigned services hover slider
   initScrollRockAnimation(); // Floating lava rock animation
@@ -2411,49 +2414,81 @@ function initTofHeaderScroll() {
   const overlay = document.getElementById('tof-nav-overlay');
   const bar1 = document.querySelector('.tof-toggle-bar.bar-1');
   const bar2 = document.querySelector('.tof-toggle-bar.bar-2');
+  const heroTrack = document.getElementById('hero');
 
-  // Header background on scroll
+  let isOpen = false;
+  let lastScrollY = window.scrollY;
+  let headerTicking = false;
+
+  const setOverlayState = (open) => {
+    isOpen = open;
+    if (!overlay) return;
+    overlay.classList.toggle('is-open', isOpen);
+    overlay.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    document.body.classList.toggle('nav-overlay-open', isOpen);
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (isOpen) {
+      if (header) header.classList.remove('is-hidden');
+      if (bar1) bar1.style.transform = 'translateY(3.75px) rotate(45deg)';
+      if (bar2) bar2.style.transform = 'translateY(-3.75px) rotate(-45deg)';
+    } else {
+      if (bar1) bar1.style.transform = 'none';
+      if (bar2) bar2.style.transform = 'none';
+    }
+  };
+
+  // Smart header background & hide-on-scroll-down (below hero only)
   if (header) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 30) {
-        header.classList.add('is-scrolled');
-        // handled by .tof-header.is-scrolled
+    const updateHeader = () => {
+      headerTicking = false;
+      const y = window.scrollY;
+      header.classList.toggle('is-scrolled', y > 30);
+
+      if (isOpen) {
+        header.classList.remove('is-hidden');
+        lastScrollY = y;
+        return;
+      }
+
+      const heroThreshold = heroTrack ? (heroTrack.offsetTop + heroTrack.offsetHeight - 80) : 160;
+      const belowHero = y > heroThreshold;
+
+      if (!belowHero) {
+        header.classList.remove('is-hidden', 'is-dark-scrolled');
       } else {
-        header.classList.remove('is-scrolled');
-        // handled by .tof-header
+        header.classList.add('is-dark-scrolled');
+        if (y > lastScrollY + 6) {
+          header.classList.add('is-hidden');
+        } else if (y < lastScrollY - 6) {
+          header.classList.remove('is-hidden');
+        }
+      }
+      lastScrollY = y;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!headerTicking) {
+        headerTicking = true;
+        requestAnimationFrame(updateHeader);
       }
     }, { passive: true });
   }
 
   // Navigation Overlay Toggle
   if (toggleBtn && overlay) {
-    let isOpen = false;
-    toggleBtn.addEventListener('click', () => {
-      isOpen = !isOpen;
-      if (isOpen) {
-        overlay.classList.add('is-open');
-        if (bar1) bar1.style.transform = 'translateY(4px) rotate(45deg)';
-        if (bar2) bar2.style.transform = 'translateY(-4px) rotate(-45deg)';
-      } else {
-        overlay.classList.remove('is-open');
-        if (bar1) bar1.style.transform = 'none';
-        if (bar2) bar2.style.transform = 'none';
-      }
+    toggleBtn.addEventListener('click', () => setOverlayState(!isOpen));
+
+    overlay.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOverlayState(false));
     });
 
-    // Close on overlay link click
-    overlay.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        isOpen = false;
-        overlay.classList.remove('is-open');
-        if (bar1) bar1.style.transform = 'none';
-        if (bar2) bar2.style.transform = 'none';
-      });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) setOverlayState(false);
     });
   }
 
   // Universal smooth scroll for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const targetId = anchor.getAttribute('href');
       if (targetId && targetId !== '#') {
@@ -2466,6 +2501,185 @@ function initTofHeaderScroll() {
             targetEl.scrollIntoView({ behavior: 'smooth' });
           }
         }
+      }
+    });
+  });
+}
+
+/* ==========================================================================
+   EDITORIAL WORD-BY-WORD SCROLL HIGHLIGHT (#brand-intro)
+   ========================================================================== */
+function initEditorialWordHighlight() {
+  const statement = document.getElementById('ty-bio-statement');
+  const section = document.getElementById('brand-intro');
+  if (!statement || !section) return;
+
+  const rawText = statement.textContent.trim().replace(/\s+/g, ' ');
+  if (!rawText) return;
+
+  const words = rawText.split(' ');
+  statement.textContent = '';
+  const spans = words.map((word, idx) => {
+    const span = document.createElement('span');
+    span.className = 'ty-word';
+    span.textContent = word;
+    statement.appendChild(span);
+    if (idx < words.length - 1) statement.appendChild(document.createTextNode(' '));
+    return span;
+  });
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    spans.forEach((s) => s.classList.add('is-lit'));
+    return;
+  }
+
+  let ticking = false;
+  const updateWords = () => {
+    ticking = false;
+    const rect = section.getBoundingClientRect();
+    const vh = window.innerHeight || 900;
+    const start = vh * 0.85;
+    const end = vh * 0.15;
+    const total = start - end + rect.height * 0.35;
+    const progress = Math.max(0, Math.min(1, (start - rect.top) / total));
+    const litCount = Math.round(progress * spans.length);
+
+    spans.forEach((span, idx) => {
+      span.classList.toggle('is-lit', idx < litCount);
+    });
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateWords);
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateWords();
+}
+
+/* ==========================================================================
+   HORIZONTAL STAGGERED WORK STRIP (#projects)
+   ========================================================================== */
+function initHorizontalWorkStrip() {
+  const wrap = document.getElementById('ty-work-strip-wrap');
+  const strip = document.getElementById('ty-work-strip');
+  const prevBtn = document.getElementById('ty-strip-prev');
+  const nextBtn = document.getElementById('ty-strip-next');
+  const pill = document.getElementById('ty-scroll-pill');
+  if (!wrap || !strip) return;
+
+  const updateButtons = () => {
+    if (prevBtn) prevBtn.disabled = strip.scrollLeft <= 4;
+    if (nextBtn) nextBtn.disabled = strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 4;
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      strip.scrollBy({ left: -404, behavior: 'smooth' });
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      strip.scrollBy({ left: 404, behavior: 'smooth' });
+    });
+  }
+
+  strip.addEventListener('scroll', updateButtons, { passive: true });
+  window.addEventListener('resize', updateButtons, { passive: true });
+  updateButtons();
+
+  // Click-and-drag horizontal scroll with drag-threshold click guard
+  let isDown = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+  let dragged = false;
+
+  strip.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    isDown = true;
+    dragged = false;
+    startX = e.clientX;
+    startScrollLeft = strip.scrollLeft;
+    strip.classList.add('is-dragging');
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isDown) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 6) dragged = true;
+    strip.scrollLeft = startScrollLeft - dx;
+  });
+
+  const endDrag = () => {
+    if (!isDown) return;
+    isDown = false;
+    strip.classList.remove('is-dragging');
+  };
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  strip.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (dragged) {
+        e.preventDefault();
+        dragged = false;
+      }
+    });
+  });
+
+  // Floating < Scroll > / View -> pill on fine pointers
+  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (pill && finePointer) {
+    let pillRaf = 0;
+    let mx = 0;
+    let my = 0;
+
+    wrap.addEventListener('pointerenter', () => pill.classList.add('is-visible'));
+    wrap.addEventListener('pointerleave', () => pill.classList.remove('is-visible'));
+    wrap.addEventListener('pointermove', (e) => {
+      const rect = wrap.getBoundingClientRect();
+      mx = e.clientX - rect.left;
+      my = e.clientY - rect.top;
+      const onCard = Boolean(e.target.closest('.ty-work-card'));
+      pill.textContent = onCard ? 'View →' : '‹ Scroll ›';
+      if (!pillRaf) {
+        pillRaf = requestAnimationFrame(() => {
+          pillRaf = 0;
+          pill.style.setProperty('--pill-x', mx + 'px');
+          pill.style.setProperty('--pill-y', my + 'px');
+        });
+      }
+    });
+  }
+}
+
+/* ==========================================================================
+   MINIMAL BORDER-ONLY FAQ ACCORDION (#mechanics)
+   ========================================================================== */
+function initMinimalFaqAccordion() {
+  const faqSection = document.getElementById('mechanics');
+  if (!faqSection) return;
+  const items = faqSection.querySelectorAll('.ty-faq-item');
+  if (!items.length) return;
+
+  items.forEach((item) => {
+    const btn = item.querySelector('.ty-faq-trigger');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const isOpen = item.getAttribute('data-open') === 'true';
+      items.forEach((other) => {
+        other.setAttribute('data-open', 'false');
+        const otherBtn = other.querySelector('.ty-faq-trigger');
+        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.setAttribute('data-open', 'true');
+        btn.setAttribute('aria-expanded', 'true');
       }
     });
   });
