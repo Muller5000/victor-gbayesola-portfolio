@@ -3178,18 +3178,65 @@ function initDitherCinematicHero() {
 
   // Reduced motion: show a crisp static hero with zero scrubbed motion
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const twTextEl = document.getElementById('dh-tw-text');
+  const twPhrases = [
+    'Victor Gbayesola — Product Design & Strategy.',
+    'Building interfaces that drive clarity, trust, and conversion.',
+    'Quantitative UX, scalable design systems, and venture craft.'
+  ];
+  if (twTextEl) twTextEl.textContent = twPhrases[0];
+
   if (prefersReducedMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
     trackEl.querySelectorAll('.dh-gsap-reveal').forEach((el) => {
       el.style.visibility = 'visible';
       el.style.opacity = '1';
     });
-    const scrollCue = trackEl.querySelector('.dh-scroll-cue');
-    if (scrollCue) scrollCue.style.display = 'none';
     const counter = trackEl.querySelector('.dh-counter-val');
     if (counter) counter.textContent = '35';
     const ring = trackEl.querySelector('.dh-progress-ring');
     if (ring) ring.style.strokeDashoffset = '18';
     return;
+  }
+
+  // Smooth looping typewriter (pauses automatically when scrolled past Act 1)
+  let heroProgress = 0;
+  if (twTextEl) {
+    let phraseIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+    let twTimer = 0;
+    twTextEl.textContent = '';
+
+    const tickTypewriter = () => {
+      if (heroProgress > 0.14) {
+        twTimer = setTimeout(tickTypewriter, 260);
+        return;
+      }
+      const phrase = twPhrases[phraseIdx];
+      if (!deleting) {
+        charIdx += 1;
+        twTextEl.textContent = phrase.slice(0, charIdx);
+        if (charIdx >= phrase.length) {
+          deleting = true;
+          twTimer = setTimeout(tickTypewriter, 2200);
+        } else {
+          twTimer = setTimeout(tickTypewriter, 42);
+        }
+      } else {
+        charIdx -= 1;
+        twTextEl.textContent = phrase.slice(0, charIdx);
+        if (charIdx <= 0) {
+          deleting = false;
+          phraseIdx = (phraseIdx + 1) % twPhrases.length;
+          twTimer = setTimeout(tickTypewriter, 360);
+        } else {
+          twTimer = setTimeout(tickTypewriter, 22);
+        }
+      }
+    };
+
+    twTimer = setTimeout(tickTypewriter, 750);
+    window.addEventListener('beforeunload', () => clearTimeout(twTimer), { once: true });
   }
 
   gsap.registerPlugin(ScrollTrigger);
@@ -3281,10 +3328,9 @@ function initDitherCinematicHero() {
   // 2. GSAP Context: Intro + Seamless GPU-Only 3-Act Choreography
   const ctx = gsap.context(() => {
     // Initial hidden/start states (full-bleed Obsidian layer — never a floating empty rectangle)
-    gsap.set('.dh-eyebrow', { autoAlpha: 0, y: 18 });
     gsap.set('.dh-text-track', { autoAlpha: 0, y: 54, scale: 0.88, filter: 'blur(18px)', rotationX: -18 });
     gsap.set('.dh-text-days', { autoAlpha: 1, clipPath: 'inset(-30% 100% -30% -10%)' });
-    gsap.set('.dh-scroll-cue', { autoAlpha: 0, y: 10 });
+    gsap.set('.dh-hero-typewriter', { autoAlpha: 0, y: 14 });
     gsap.set('.dh-main-card', {
       y: 0,
       width: '100%',
@@ -3299,13 +3345,12 @@ function initDitherCinematicHero() {
     gsap.set(['.dh-cta-heading', '.dh-cta-desc', '.dh-dbutton-row', '.dh-animo-reel-wrap'], { autoAlpha: 0, y: 20 });
 
     // Opening Intro Timeline
-    const introTl = gsap.timeline({ delay: 0.25 });
+    const introTl = gsap.timeline({ delay: 0.2 });
     introTl
-      .to('.dh-eyebrow', { duration: 0.9, autoAlpha: 1, y: 0, ease: 'power3.out' })
-      .to('.dh-text-track', { duration: 1.5, autoAlpha: 1, y: 0, scale: 1, filter: 'blur(0px)', rotationX: 0, ease: 'expo.out' }, '-=0.65')
-      .to('.dh-text-days', { duration: 1.25, clipPath: 'inset(-30% -10% -30% -10%)', ease: 'power4.inOut' }, '-=0.9')
+      .to('.dh-text-track', { duration: 1.5, autoAlpha: 1, y: 0, scale: 1, filter: 'blur(0px)', rotationX: 0, ease: 'expo.out' })
+      .to('.dh-text-days', { duration: 1.25, clipPath: 'inset(-30% -10% -30% -10%)', ease: 'power4.inOut' }, '-=0.95')
       .set('.dh-text-days', { clearProps: 'clipPath' })
-      .to('.dh-scroll-cue', { duration: 0.7, autoAlpha: 1, y: 0, ease: 'power2.out' }, '-=0.5');
+      .to('.dh-hero-typewriter', { duration: 0.8, autoAlpha: 1, y: 0, ease: 'power2.out' }, '-=0.65');
 
     // Counter tween object (avoids DOM snap jitter on scrub reverse)
     const metricObj = { val: 0 };
@@ -3321,14 +3366,8 @@ function initDitherCinematicHero() {
         scrub: 0.35,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
+          heroProgress = self.progress;
           setHeaderDark(self.progress > 0.16 && self.progress < 0.995);
-          if (self.progress > 0.04) {
-            const cue = trackEl.querySelector('.dh-scroll-cue');
-            if (cue) cue.style.display = 'none';
-          } else {
-            const cue = trackEl.querySelector('.dh-scroll-cue');
-            if (cue) cue.style.display = '';
-          }
 
           if (qbSlides.length === 3 && Date.now() > manualOverrideUntil && self.progress >= 0.28 && self.progress <= 0.74) {
             const targetSlide = self.progress < 0.43 ? 0 : self.progress < 0.58 ? 1 : 2;
@@ -3345,12 +3384,11 @@ function initDitherCinematicHero() {
 
     // ACT 1 -> ACT 2: Kinetic headline split straight into full-bleed Obsidian + QuickBite 3D iPhone
     scrollTl
-      .fromTo('.dh-eyebrow', { y: 0, autoAlpha: 1 }, { y: -28, autoAlpha: 0, ease: 'power2.inOut', duration: 0.9, immediateRender: false }, 0)
       .fromTo('.dh-text-track', { x: 0, y: 0, autoAlpha: 1 }, { x: -64, y: -22, autoAlpha: 0, ease: 'power2.inOut', duration: 1.15, immediateRender: false }, 0)
       .fromTo('.dh-text-days', { x: 0, y: 0, autoAlpha: 1 }, { x: 64, y: 18, autoAlpha: 0, ease: 'power2.inOut', duration: 1.15, immediateRender: false }, 0)
       .fromTo('.dh-hero-text-wrapper', { autoAlpha: 1 }, { autoAlpha: 0, ease: 'power2.inOut', duration: 1.15, immediateRender: false }, 0.05)
       .to('.dh-bg-grid', { autoAlpha: 0, ease: 'power2.inOut', duration: 1.0 }, 0)
-      .fromTo('.dh-scroll-cue', { y: 0, autoAlpha: 1 }, { autoAlpha: 0, y: 12, ease: 'power2.out', duration: 0.4, immediateRender: false }, 0)
+      .fromTo('.dh-hero-typewriter', { y: 0, scale: 1, autoAlpha: 1 }, { y: 28, scale: 0.96, autoAlpha: 0, ease: 'power2.inOut', duration: 0.95, immediateRender: false }, 0)
       .set('.dh-main-card', { pointerEvents: 'auto' }, 0.2)
       .to('.dh-main-card', { autoAlpha: 1, ease: 'power2.inOut', duration: 1.1 }, 0.2)
       .fromTo('.dh-mockup-scroll-wrapper',
